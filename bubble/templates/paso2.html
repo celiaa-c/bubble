@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bubble -- Paso 2 </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tarjeta {
+      background: white;
+      border-radius: 18px;
+      padding: 30px 28px;
+      max-width: 980px;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #5a4fcf;
+      margin-bottom: 10px;
+    }
+
+    .instruccion {
+      color: #555;
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    /* tabla */
+    .scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 650px;
+    }
+
+    th {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 9px 5px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    td {
+      padding: 3px;
+      border: 1px solid #eee;
+      text-align: center;
+    }
+
+    .hora-col {
+      font-size: 0.75rem;
+      color: #777;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+
+    td input[type="checkbox"] {
+      display: none;
+    }
+
+    td label {
+      display: block;
+      height: 26px;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #e8f5e9;
+      border: 2px solid transparent;
+      transition: background 0.15s;
+    }
+
+
+    td input:checked + label {
+      background: #ef5350;
+      border-color: #c62828;
+    }
+
+    td label:hover {
+      border-color: #667eea;
+    }
+
+
+    .leyenda {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .leyenda span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cajita {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+
+    .boton {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: opacity 0.2s;
+    }
+
+    .boton:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Bubble </h1>
+<p class="subtitulo"> Estudia sin estrés!</p>
+
+<div class="tarjeta">
+  <h2>Paso 2  -- Cuándo NO puedes estudiar?</h2>
+  <p class="instruccion">
+    Las horas de <strong>colegio (lunes a viernes)</strong> ya están marcadas en rojo automáticamente.
+    Puedes añadir más horas ocupadas haciendo clic en cualquier casilla verde,
+    o desmarcar alguna si un día no tienes clase.
+  </p>
+
+  <form method="POST" action="/resultado">
+
+    <!--no se vee-->
+    <input type="hidden" name="nombre"       value="{{ nombre }}">
+    <input type="hidden" name="curso"        value="{{ curso }}">
+    <input type="hidden" name="horas_max"    value="{{ horas_max }}">
+    <input type="hidden" name="metodo"       value="{{ metodo }}">
+    <input type="hidden" name="momento"      value="{{ momento }}">
+    <input type="hidden" name="cole_entrada" value="{{ cole_entrada }}">
+    <input type="hidden" name="cole_salida"  value="{{ cole_salida }}">
+    {% for a in asignaturas %}
+    <input type="hidden" name="asignaturas" value="{{ a }}">
+    {% endfor %}
+
+
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Hora</th>
+          {% for dia in dias %}
+          <th>{{ dia }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for hora in horas %}
+        <tr>
+          <td class="hora-col">{{ hora }}</td>
+          {% for dia in dias %}
+          <td>
+            {% set es_dia_cole = loop.index <= 5 %}
+            {% set es_hora_cole = hora >= cole_entrada and hora < cole_salida %}
+            <input type="checkbox"
+                   name="bloqueado"
+                   id="b{{ loop.index }}_{{ hora }}"
+                   value="{{ dia }}|{{ hora }}"
+                   {% if es_dia_cole and es_hora_cole %}checked{% endif %}>
+            <label for="b{{ loop.index }}_{{ hora }}"></label>
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+
+    <div class="leyenda">
+      <span>
+        <span class="cajita" style="background:#e8f5e9; border:2px solid #a5d6a7;"></span>
+        Libre (disponible para estudiar)
+      </span>
+      <span>
+        <span class="cajita" style="background:#ef5350;"></span>
+        Ocupado/a
+      </span>
+    </div>
+
+    <button type="submit" class="boton">Generar mi horario </button>
+
+  </form>
+</div>
+
+</body>
+</html>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bubble -- Paso 1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+
+    .tarjeta {
+      background: white;
+      border-radius: 18px;
+      padding: 30px 32px;
+      max-width: 700px;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      color: #5a4fcf;
+      margin-bottom: 18px;
+    }
+
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: #667eea;
+      outline: none;
+    }
+
+
+    .grupo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .grupo input {
+      display: none;
+    }
+
+    .grupo label {
+      background: #f0f0f0;
+      border: 2px solid #ddd;
+      border-radius: 20px;
+      padding: 7px 16px;
+      cursor: pointer;
+      font-weight: normal;
+      font-size: 0.88rem;
+      margin: 0;
+      transition: all 0.15s;
+    }
+
+
+    .grupo input:checked + label {
+      background: #667eea;
+      border-color: #667eea;
+      color: white;
+    }
+
+    .grupo label:hover {
+      border-color: #667eea;
+    }
+
+
+    .error {
+      background: #ffebee;
+      border: 2px solid #ef9a9a;
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: #c62828;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+
+    .boton {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .boton:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<h1> Bubble </h1>
+<p class="subtitulo"> Estudia sin estrés!</p>
+
+<div class="tarjeta">
+  <h2>Paso 1-- háblanos de ti</h2>
+
+  <!-- si falta algo -->
+  {% if error %}
+  <div class="error"> {{ error }}</div>
+  {% endif %}
+
+  <form method="POST" action="/paso2">
+
+    <label>Tu nombre (opcional)</label>
+    <input type="text" name="nombre" placeholder="Ej: Ana">
+
+    <label>En qué curso estás?</label>
+    <select name="curso" required>
+      <option value="" disabled selected>Elige tu curso…</option>
+      <option>1º ESO</option>
+      <option>2º ESO</option>
+      <option>3º ESO</option>
+      <option>4º ESO</option>
+      <option>1º Bachillerato</option>
+      <option>Otro</option>
+    </select>
+
+    <label>¿Qué asignaturas quieres estudiar? <small>(puedes elegir varias)</small></label>
+    <div class="grupo">
+      {% for a in asignaturas %}
+      <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}">
+      <label for="a{{ loop.index }}">{{ a }}</label>
+      {% endfor %}
+    </div>
+
+    <label>Cuántas horas puedes estudiar como máximo cada día?</label>
+    <select name="horas_max" required>
+      <option value="" disabled selected>Elige…</option>
+      <option value="1">1 hora</option>
+      <option value="2">2 horas</option>
+      <option value="3">3 horas</option>
+      <option value="4">4 horas o más</option>
+    </select>
+
+    <label>Cómo prefieres estudiar?</label>
+    <div class="grupo">
+      <input type="radio" name="metodo" id="m1" value="cortas" required>
+      <label for="m1"> Sesiones cortas (30 min)</label>
+
+      <input type="radio" name="metodo" id="m2" value="largas">
+      <label for="m2">Sesiones largas (1 hora)</label>
+
+      <input type="radio" name="metodo" id="m3" value="normal">
+      <label for="m3"> Sesiones normales (45 min)</label>
+    </div>
+
+    <label>Cuándo prefieres estudiar?</label>
+    <div class="grupo">
+      <input type="radio" name="momento" id="mn1" value="manana" required>
+      <label for="mn1"> Por la mañana</label>
+
+      <input type="radio" name="momento" id="mn2" value="tarde">
+      <label for="mn2"> Por la tarde</label>
+
+      <input type="radio" name="momento" id="mn3" value="indiferente">
+      <label for="mn3"> Me da igual</label>
+    </div>
+
+    <!-- premarcar p2 -->
+    <label>A qué hora empieza el colegio? <small>(lunes a viernes)</small></label>
+    <select name="cole_entrada" required>
+      <option value="" disabled selected>Elige la hora de entrada…</option>
+      <option value="07:00">07:00</option>
+      <option value="08:00">08:00</option>
+      <option value="09:00">09:00</option>
+      <option value="10:00">10:00</option>
+    </select>
+
+    <label> A qué hora termina el colegio? <small> (lunes a viernes)</small></label>
+      <select name="cole_salida" required>
+      <option value="14:00">14:00</option>
+      <option value="15:00">15:00</option>
+      <option value="16:00">16:00</option>
+      <option value="17:00">17:00</option>
+      </select>
+    <button type="submit" class="boton">Siguiente →</button>
+
+  </form>
+</div>
+
+</body>
+</html>

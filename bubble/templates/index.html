@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <title>Bubble</title>
+    <style>
+
+        .josefin {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+        body {
+            font-family: "Instrument Serif", serif;
+            background: #d9cfe6;
+            color: #1c1b2e;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #93A8AC, #F25757);
+            color: #ddd3e8;
+            padding: 70px 30px;
+            text-align: center;
+
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px
+        }
+
+        .btn {
+          color: #FBB13C;
+          display: inline-block;
+          text-transform: uppercase;
+          text-decoration: none;
+          border: 2px solid;
+          padding: 10px 20px;
+          font-size: 17px;
+          cursor: pointer;
+          font-weight: bold;
+          background: transparent;
+          position: relative;
+          transition: all 1s;
+          overflow: hidden;
+        }
+
+        .btn:hover {
+          color: white;
+        }
+
+        .btn::before {
+          content: "";
+          position: absolute;
+          height: 100%;
+          width: 0%;
+          top: 0;
+          left: -40px;
+          transform: skewX(45deg);
+          background-color:#FBB13C;
+          z-index: -1;
+          transition: all 1s;
+        }
+
+        .btn:hover::before {
+          width: 160%;
+        }
+
+        section {
+            background: linear-gradient(135deg, rgba(147, 168, 172, 0.6), rgba(242, 87, 87, 0.6));
+            border: 1px solid rgba(147, 168, 172, 0.5);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+
+
+        }
+
+        section h2 {
+            margin-top: 0;
+            color: #F25757;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        section p {
+            font-size: 1rem;
+            color: #1c1b2e;
+        }
+
+        .pasos {
+            list-style: none;
+            margin-top: 16px;
+            gap: 10px;
+        }
+
+        .pasos li {
+            gap: 14px;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .paso-numero {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, #93A8AC, #F25757);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            align-items: center;
+            margin-top: 2px;
+        }
+
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            font-style: italic;
+            color: #555555;
+
+
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1> Bubble </h1>
+        <p> Tu horario, adaptado a ti</p>
+        <a href="/cuestionario" class="btn">Crear mi Horario</a>
+    </header>
+    <main>
+        <section>
+            <h2>Sobre Bubble</h2>
+            <p> Si eres de los que acumulan tareas en la mesa mientras las extraescolares te exigen tanto como las clases, tenemos buenas noticias. Siguiendo unos pasos muy faciles, Bubble te ayudará a pasar de tener la mente a mil por hora a tener total control sobre tu tiempo! </p>
+        </section>
+        <section>
+            <h2>¡Pasos para crear tu horario!</h2>
+            <p> Sigue estos sencillos pasos para obtener tu horario personalizado</p>
+            <ol class="pasos">
+                <li>Cuéntanos sobre ti</li>
+                <li>Selecciona cuando no puedes</li>
+                <li>Recibe tu horario semanal</li>
+            </ol>
+
+        </section>
+    </main>
+    <footer>
+        <p> Creado por y para estudiantes con extraescolares
+            </p>
+    </footer>
+    <button type="submit" class="btn">Crea tu horario!</button>
+
+</body>
+</html>

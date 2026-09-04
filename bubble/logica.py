@@ -1,5 +1,4 @@
 
-
 ASIGNATURAS = [
     "Matemáticas", "Lengua Castellana", "Inglés",
     "Historia / Geografía", "Biología", "FyQ",

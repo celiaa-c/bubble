@@ -4,6 +4,9 @@ from logica import ASIGNATURAS, DIAS, HORAS, generar_horario
 
 app = Flask(__name__)
 
+@app.route("/")
+def bienvenida():
+    return render_template("index.html")
 
 # p1
 @app.route("/")

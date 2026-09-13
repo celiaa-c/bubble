@@ -2,81 +2,119 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Bubble -- Paso 2 </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <title>Bubble — Paso 2</title>
+
   <style>
+    :root {
+      --seccion-borde: rgba(147, 168, 172, 0.5);
+      --coral: #F25757;
+      --teal: #93A8AC;
+      --amarillo: #FBB13C;
+      --fondo-libre: rgba(147, 168, 172, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #93A8AC, #F25757);
-      min-height: 100vh;
+      font-family: "Instrument Serif", serif;
+      background: #d9cfe6;
+      color: #1c1b2e;
       margin: 0;
-      padding: 24px 16px;
+      padding: 0;
     }
 
-    h1 {
-      color: white;
+    header {
+      background: linear-gradient(135deg, #93A8AC, #F25757);
+      color: #ddd3e8;
+      padding: 70px 30px;
       text-align: center;
-      font-size: 1.9rem;
-      margin-bottom: 4px;
     }
 
-    .subtitulo {
-      color: rgba(255, 255, 255, 0.85);
-      text-align: center;
+    header h1 {
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 700;
+      font-size: 2.2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      font-style: italic;
+      margin: 0;
+    }
+
+    main {
+      padding: 40px 24px 64px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: linear-gradient(135deg, rgba(147, 168, 172, 0.6), rgba(242, 87, 87, 0.6));
+      border: 1px solid var(--seccion-borde);
+      border-radius: 20px;
+      padding: 24px;
       margin-bottom: 24px;
     }
 
-    .tarjeta {
-      background: white;
-      border-radius: 18px;
-      padding: 30px 28px;
-      max-width: 980px;
-      margin: 0 auto;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    h2 {
-      color: #5a4fcf;
-      margin-bottom: 10px;
+    section h2 {
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-top: 0;
+      margin-bottom: 8px;
     }
 
     .instruccion {
-      color: #555;
-      font-size: 0.93rem;
-      margin-bottom: 18px;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #1c1b2e;
     }
 
-    /* tabla */
     .scroll {
       overflow-x: auto;
+      border-radius: 12px;
     }
 
     table {
       border-collapse: collapse;
       width: 100%;
       min-width: 650px;
+      background: rgba(255, 255, 255, 0.15);
     }
 
     th {
-      background: linear-gradient(135deg, #667eea, #764ba2);
+      background: linear-gradient(135deg, rgba(147, 168, 172, 0.8), rgba(242, 87, 87, 0.8));
       color: white;
-      padding: 9px 5px;
-      text-align: center;
+      font-family: "Josefin Sans", sans-serif;
       font-size: 0.85rem;
+      padding: 10px 5px;
+      text-align: center;
     }
 
     td {
       padding: 3px;
-      border: 1px solid #eee;
+      border: 1px solid rgba(147, 168, 172, 0.3);
       text-align: center;
     }
 
     .hora-col {
-      font-size: 0.75rem;
-      color: #777;
-      padding: 4px 8px;
+      font-family: "Josefin Sans", sans-serif;
+      font-size: 0.72rem;
+      color: rgba(147, 0, 24, 0.6);
+      padding: 4px 10px;
       white-space: nowrap;
+      font-weight: 600;
     }
-
 
     td input[type="checkbox"] {
       display: none;
@@ -85,82 +123,107 @@
     td label {
       display: block;
       height: 26px;
-      border-radius: 5px;
+      border-radius: 8px;
+      background: var(--fondo-libre);
+      border: 1px solid var(--seccion-borde);
       cursor: pointer;
-      background: #e8f5e9;
-      border: 2px solid transparent;
-      transition: background 0.15s;
-    }
-
-
-    td input:checked + label {
-      background: #ef5350;
-      border-color: #c62828;
+      transition: background 0.2s ease, opacity 0.2s ease;
     }
 
     td label:hover {
-      border-color: #667eea;
+      filter: brightness(0.95);
     }
 
+    td input:checked + label {
+      background: var(--coral);
+      border-color: var(--coral);
+      opacity: 0.85;
+    }
 
     .leyenda {
       display: flex;
       gap: 20px;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.85rem;
       flex-wrap: wrap;
+      align-items: center;
+      font-family: "Josefin Sans", sans-serif;
     }
 
-    .leyenda span {
-      display: flex;
+    .leyenda-item {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .cajita {
-      width: 18px;
+      display: inline-block;
+      width: 20px;
       height: 18px;
       border-radius: 4px;
+    }
+
+    .btn-submit {
       display: inline-block;
-    }
-
-
-    .boton {
-      display: block;
-      width: 100%;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      border: none;
-      padding: 13px;
-      border-radius: 25px;
-      font-size: 1rem;
-      font-weight: bold;
+      color: var(--amarillo);
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 2px solid var(--amarillo);
+      padding: 12px 32px;
       cursor: pointer;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.45s ease;
       margin-top: 20px;
-      transition: opacity 0.2s;
+      width: 100%;
+      border-radius: 8px;
     }
 
-    .boton:hover {
-      opacity: 0.9;
+    .btn-submit:hover {
+      color: white;
+    }
+
+    .btn-submit::before {
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 0%;
+      top: 0;
+      left: -40px;
+      transform: skewX(45deg);
+      background-color: var(--amarillo);
+      z-index: -1;
+      transition: width 0.45s ease;
+    }
+
+    .btn-submit:hover::before {
+      width: 160%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid rgba(147, 168, 172, 0.5);
+      font-size: 0.85rem;
+      color: rgba(28, 27, 46, 0.5);
+      font-style: italic;
     }
   </style>
 </head>
 <body>
 
-<h1>Bubble </h1>
-<p class="subtitulo"> Estudia sin estrés!</p>
+<header>
+  <h1>Bubble</h1>
+  <p>Paso 2 de 3: ¿Cuándo no puedes estudiar?</p>
+</header>
 
-<div class="tarjeta">
-  <h2>Paso 2  -- Cuándo NO puedes estudiar?</h2>
-  <p class="instruccion">
-    Las horas de <strong>colegio (lunes a viernes)</strong> ya están marcadas en rojo automáticamente.
-    Puedes añadir más horas ocupadas haciendo clic en cualquier casilla verde,
-    o desmarcar alguna si un día no tienes clase.
-  </p>
-
+<main>
   <form method="POST" action="/resultado">
 
-    <!--no se vee-->
     <input type="hidden" name="nombre"       value="{{ nombre }}">
     <input type="hidden" name="curso"        value="{{ curso }}">
     <input type="hidden" name="horas_max"    value="{{ horas_max }}">
@@ -172,56 +235,65 @@
     <input type="hidden" name="asignaturas" value="{{ a }}">
     {% endfor %}
 
+    <section>
+      <h2>Marca las horas ocupadas</h2>
+      <p class="instruccion">
+        Las horas de colegio (lunes a viernes) ya están marcadas.
+        Añade cualquier otra hora ocupada, ya sean extraescolares, comidas, sueño... ¡o desmarca si algún día no tienes clase!
+      </p>
 
-    <div class="scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Hora</th>
-          {% for dia in dias %}
-          <th>{{ dia }}</th>
-          {% endfor %}
-        </tr>
-      </thead>
-      <tbody>
-        {% for hora in horas %}
-        <tr>
-          <td class="hora-col">{{ hora }}</td>
-          {% for dia in dias %}
-          <td>
-            {% set es_dia_cole = loop.index <= 5 %}
-            {% set es_hora_cole = hora >= cole_entrada and hora < cole_salida %}
-            <input type="checkbox"
-                   name="bloqueado"
-                   id="b{{ loop.index }}_{{ hora }}"
-                   value="{{ dia }}|{{ hora }}"
-                   {% if es_dia_cole and es_hora_cole %}checked{% endif %}>
-            <label for="b{{ loop.index }}_{{ hora }}"></label>
-          </td>
-          {% endfor %}
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              {% for dia in dias %}
+              <th>{{ dia }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for hora in horas %}
+            <tr>
+              <td class="hora-col">{{ hora }}</td>
+              {% for dia in dias %}
+              <td>
+                {% set es_dia_cole = loop.index <= 5 %}
+                {% set es_hora_cole = hora >= cole_entrada and hora < cole_salida %}
+                {% set celda_id = "b_" ~ dia ~ "_" ~ loop.index0 ~ "_" ~ hora %}
+                <input type="checkbox"
+                       name="bloqueado"
+                       id="{{ celda_id }}"
+                       value="{{ dia }}|{{ hora }}"
+                       {% if es_dia_cole and es_hora_cole %}checked{% endif %}>
+                <label for="{{ celda_id }}" title="{{ dia }} a las {{ hora }}"></label>
+              </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
 
+      <div class="leyenda">
+        <div class="leyenda-item">
+          <span class="cajita" style="background: var(--fondo-libre); border: 1px solid var(--seccion-borde);"></span>
+          <span>Libre</span>
+        </div>
+        <div class="leyenda-item">
+          <span class="cajita" style="background: var(--coral); opacity: 0.85;"></span>
+          <span>Ocupado/a</span>
+        </div>
+      </div>
+    </section>
 
-    <div class="leyenda">
-      <span>
-        <span class="cajita" style="background:#e8f5e9; border:2px solid #a5d6a7;"></span>
-        Libre (disponible para estudiar)
-      </span>
-      <span>
-        <span class="cajita" style="background:#ef5350;"></span>
-        Ocupado/a
-      </span>
-    </div>
-
-    <button type="submit" class="boton">Generar mi horario </button>
-
+    <button type="submit" class="btn-submit">Continuar</button>
   </form>
-</div>
+</main>
+
+<footer>
+  <p>Bubble — Planificador de estudio</p>
+</footer>
 
 </body>
-</html>
 </html>

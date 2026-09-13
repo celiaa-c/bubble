@@ -9,13 +9,13 @@ def bienvenida():
     return render_template("index.html")
 
 # p1
-@app.route("/")
+@app.route("/cuestionario")
 def inicio():
     return render_template("paso1.html", asignaturas=ASIGNATURAS, error=None)
 
 
 #p2
-@app.route("/paso2", methods=["POST"])
+@app.route("/paso2", methods=["GET", "POST"])
 def paso2():
     asignaturas = request.form.getlist("asignaturas")
     metodo      = request.form.get("metodo", "")

@@ -1,190 +1,279 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Bubble -- Horario Final!</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #93A8AC, #F25757)
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px 16px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <title>Bubble — Tu horario</title>
+    <style>
 
-    h1 {
-      color: white;
-      text-align: center;
-      font-size: 1.9rem;
-      margin-bottom: 4px;
-    }
+        :root {
+            --lila:          #d9cfe6;
+            --oscuro:        #1c1b2e;
+            --azul-gris:     #93A8AC;
+            --coral:         #F25757;
+            --amarillo:      #FBB13C;
+            --seccion-bg:    rgba(147, 168, 172, 0.25);
+            --seccion-borde: rgba(147, 168, 172, 0.5);
+        }
 
-    .subtitulo {
-      color: rgba(255, 255, 255, 0.85);
-      text-align: center;
-      margin-bottom: 24px;
-    }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .tarjeta {
-      background: white;
-      border-radius: 18px;
-      padding: 30px 28px;
-      max-width: 980px;
-      margin: 0 auto;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
+        body {
+            font-family: "Instrument Serif", serif;
+            background: var(--lila);
+            color: var(--oscuro);
+            min-height: 100vh;
+        }
 
-    h2 {
-      color: #5a4fcf;
-      text-align: center;
-      margin-bottom: 6px;
-      font-size: 1.5rem;
-    }
+        header {
+            background: linear-gradient(135deg, var(--azul-gris), var(--coral));
+            color: #ddd3e8;
+            padding: 48px 30px 36px;
+            text-align: center;
+        }
 
+        header h1 {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
 
-    .resumen {
-      background: #f3f0ff;
-      border-radius: 12px;
-      padding: 14px 20px;
-      margin-bottom: 20px;
-      font-size: 0.92rem;
-      line-height: 1.8;
-    }
+        header p {
+            font-size: 1rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
 
-    .resumen strong {
-      color: #5a4fcf;
-    }
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 40px 24px 64px;
+        }
 
-¡
-    .scroll {
-      overflow-x: auto;
-    }
+        section {
+            background: var(--seccion-bg);
+            border: 1px solid var(--seccion-borde);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+        }
 
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      min-width: 650px;
-    }
+        section h2 {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 14px;
+        }
 
-    th {
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      padding: 9px 5px;
-      text-align: center;
-      font-size: 0.85rem;
-    }
+        /* ── Resumen ── */
+        .resumen {
+            margin-bottom: 24px;
+        }
 
-    td {
-      padding: 5px 3px;
-      border: 1px solid #eee;
-      text-align: center;
-      font-size: 0.8rem;
-      vertical-align: middle;
-    }
+        .resumen p {
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
 
-    .hora-col {
-      color: #777;
-      font-size: 0.75rem;
-      white-space: nowrap;
-      padding: 4px 8px;
-    }
+        .resumen strong {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            color: var(--coral);
+        }
 
+        /* ── Tabla ── */
+        .scroll {
+            overflow-x: auto;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
 
-    .libre     { color: #ccc; }
-    .bloqueado { background: #ffebee; color: #c62828; font-weight: bold; }
-    .estudio   { border-radius: 6px; font-weight: bold; padding: 4px 2px; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 650px;
+            background: rgba(255, 255, 255, 0.15);
+        }
 
+        th {
+            background: linear-gradient(135deg, var(--azul-gris), var(--coral));
+            color: white;
+            font-family: "Josefin Sans", sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 10px 5px;
+            text-align: center;
+        }
 
+        td {
+            padding: 5px 3px;
+            border: 1px solid rgba(147, 168, 172, 0.3);
+            text-align: center;
+            font-size: 0.8rem;
+            vertical-align: middle;
+        }
 
+        .hora-col {
+            font-family: "Josefin Sans", sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            color: rgba(28, 27, 46, 0.6);
+            padding: 4px 10px;
+            white-space: nowrap;
+            font-weight: 600;
+        }
 
+        .libre     { color: rgba(28, 27, 46, 0.3); }
+        .bloqueado {
+            background: rgba(242, 87, 87, 0.18);
+            color: var(--coral);
+            font-family: "Josefin Sans", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .estudio {
+            border-radius: 6px;
+            font-weight: bold;
+            padding: 6px 4px;
+            font-size: 0.78rem;
+            color: #1c1b2e;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
 
-    .boton-volver {
-      display: block;
-      text-align: center;
-      margin: 22px auto 0 auto;
-      background: linear-gradient(135deg, #f093fb, #f5576c);
-      color: white;
-      text-decoration: none;
-      padding: 12px 36px;
-      border-radius: 25px;
-      font-size: 1rem;
-      font-weight: bold;
-      width: fit-content;
-      transition: opacity 0.2s;
-    }
+        .acciones {
+            text-align: center;
+        }
 
-    .boton-volver:hover {
-      opacity: 0.9;
-    }
+        .btn-volver {
+            display: inline-block;
+            color: var(--amarillo);
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 2px solid var(--amarillo);
+            padding: 12px 32px;
+            cursor: pointer;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.45s ease;
+            border-radius: 8px;
+        }
+
+        .btn-volver:hover { color: white; }
+
+        .btn-volver::before {
+            content: "";
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            top: 0;
+            left: -40px;
+            transform: skewX(45deg);
+            background-color: var(--amarillo);
+            z-index: -1;
+            transition: width 0.45s ease;
+        }
+
+        .btn-volver:hover::before { width: 160%; }
+
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            border-top: 1px solid var(--seccion-borde);
+            font-size: 0.85rem;
+            color: rgba(28, 27, 46, 0.5);
+            font-style: italic;
+        }
+
   </style>
 </head>
 <body>
 
-<h1>Bubble </h1>
-<p class="subtitulo">Plan semanal completado!</p>
+<header>
+  <h1>Bubble</h1>
+  <p>¡Plan semanal completado!</p>
+</header>
 
-<div class="tarjeta">
+<main>
+  <section>
+    <h2>
+      {% if nombre %}
+        ¡Listo, {{ nombre }}!
+      {% else %}
+        ¡Tu horario está listo!
+      {% endif %}
+    </h2>
 
+    <div class="resumen">
+      <p>
+        <strong>Asignaturas:</strong> {{ asignaturas_str }}<br>
+        <strong>Duración de cada sesión:</strong> {{ duracion }} minutos<br>
+        <strong>Sesiones planificadas esta semana:</strong> {{ total_sesiones }}
+        (aprox. {{ total_horas }} h en total)
+      </p>
+    </div>
 
-  <h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Hora</th>
+            {% for dia in dias %}
+            <th>{{ dia }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for hora in horas %}
+          <tr>
+            <td class="hora-col">{{ hora }}</td>
 
-    {% if nombre %}
-      Listo, {{ nombre }}!
-    {% else %}
-      Tu horario está listo!
-    {% endif %}
-  </h2>
+            {% for dia in dias %}
+              {% set clave = dia + "|" + hora %}
 
+              {% if clave in bloqueados %}
+                <td class="bloqueado">Ocupado</td>
 
-  <div class="resumen">
-     <strong>Asignaturas:</strong> {{ asignaturas_str }}<br>
-     <strong>Duración de cada sesión:</strong> {{ duracion }} minutos<br>
-     <strong>Sesiones planificadas esta semana:</strong> {{ total_sesiones }}
-       (aprox. {{ total_horas }} h en total)
-  </div>
+              {% elif clave in horario %}
+                {% set info = horario[clave] %}
+                <td class="estudio" style="background: {{ info.color }};">
+                   {{ info.asig }}
+                </td>
 
-  <div class="scroll">
-  <table>
-    <thead>
-      <tr>
-        <th>Hora</th>
-        {% for dia in dias %}
-        <th>{{ dia }}</th>
-        {% endfor %}
-      </tr>
-    </thead>
-    <tbody>
-      {% for hora in horas %}
-      <tr>
-        <td class="hora-col">{{ hora }}</td>
+              {% else %}
+                <td class="libre">—</td>
+              {% endif %}
 
-        {% for dia in dias %}
-          {% set clave = dia + "|" + hora %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
 
-          {% if clave in bloqueados %}
-            <td class="bloqueado"></td>
+    <div class="acciones">
+      <a href="/" class="btn-volver">Crear otro horario</a>
+    </div>
+  </section>
+</main>
 
-          {% elif clave in horario %}
-            {% set info = horario[clave] %}
-            <td class="estudio" style="background: {{ info.color }};">
-               {{ info.asig }}
-            </td>
-
-          {% else %}
-            <td class="libre">—</td>
-          {% endif %}
-
-        {% endfor %}
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  </div>
-
-
-  <a href="/" class="boton-volver"> Crear otro horario</a>
-
-</div>
+<footer>
+  <p>Bubble — Planificador de estudio</p>
+</footer>
 
 </body>
 </html>

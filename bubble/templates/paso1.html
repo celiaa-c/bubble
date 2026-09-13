@@ -1,227 +1,285 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Bubble -- Paso 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <title>Bubble — Paso 1</title>
   <style>
+   .josefin {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #93A8AC, #F25757);
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px 16px;
+            font-family: "Instrument Serif", serif;
+            background: #d9cfe6;
+            color: #1c1b2e;
+            min-height: 100vh;
     }
 
-    h1 {
-      color: white;
-      text-align: center;
-      font-size: 1.9rem;
-      margin-bottom: 4px;
+    header {
+            background: linear-gradient(135deg, #93A8AC, #F25757);
+            color: #ddd3e8;
+            padding: 70px 30px;
+            text-align: center;
+
+        }
+
+   header h1 {
+            font-family: "Josefin Sans", sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+   header p {
+     font-size: 1rem;
+     font-style: italic;
+   }
+
+   main {
+     padding: 40px 24px 64px;
+   }
+
+   section {
+    background: linear-gradient(135deg, rgba(147, 168, 172, 0.6), rgba(242, 87, 87, 0.6));
+    border: 1px solid rgba(147, 168, 172, 0.5);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+
+   }
+
+   section h2 {
+       font-family: "Josefin Sans", sans-serif;
+       font-weight: 700;
+       font-size: 0.85rem;
+       text-transform: uppercase;
+       color: #F25757;
+   }
+
+   label {
+       font-family: "Josefin Sans", sans-serif;
+       font-weight: 600;
+       font-size: 0.82rem;
+       margin-bottom: 6px;
+       color: #1c1b2e;
+   }
+
+
+    select, input[type="text"] {
+        width: 100%;
+        padding: 9px 14px;
+        border: 1px #93A8AC;
+        border-radius: 10px;
+        font-family: "Instrument Serif", serif;
+        font-size: 0.95rem;
+        background: white;
+        color: #1c1b2e;
+        margin-bottom: 18px;
+        transition: border-color 0.2s;
+        }
+
+    select:focus, input:focus{
+        border-color: #F25757;
+        outline: none;
+
     }
-
-    .subtitulo {
-      color: rgba(255, 255, 255, 0.85);
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-
-    .tarjeta {
-      background: white;
-      border-radius: 18px;
-      padding: 30px 32px;
-      max-width: 700px;
-      margin: 0 auto;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    }
-
-    h2 {
-      color: #5a4fcf;
-      margin-bottom: 18px;
-    }
-
-
-    label {
-      font-weight: bold;
-      display: block;
-      margin-bottom: 5px;
-      color: #333;
-    }
-
-    select,
-    input[type="text"] {
-      width: 100%;
-      padding: 9px 12px;
-      border: 2px solid #ddd;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    select:focus,
-    input:focus {
-      border-color: #667eea;
-      outline: none;
-    }
-
 
     .grupo {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+        gap: 8px;
+        margin-bottom: 18px;
     }
 
-    .grupo input {
-      display: none;
-    }
+    .grupo input { display: none; }
 
     .grupo label {
-      background: #f0f0f0;
-      border: 2px solid #ddd;
-      border-radius: 20px;
-      padding: 7px 16px;
-      cursor: pointer;
-      font-weight: normal;
-      font-size: 0.88rem;
-      margin: 0;
-      transition: all 0.15s;
+        background: white;
+        border: 1px #93A8AC;
+        border-radius: 20px;
+        padding: 7px 16px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        margin: 0;
+        transition: all 0.2s;
     }
 
-
     .grupo input:checked + label {
-      background: #667eea;
-      border-color: #667eea;
-      color: white;
+       background: #F25757;
+        color: white;
     }
 
     .grupo label:hover {
-      border-color: #667eea;
+        background: #F25757;
+        color: #F25757;
     }
-
 
     .error {
-      background: #ffebee;
-      border: 2px solid #ef9a9a;
-      border-radius: 8px;
-      padding: 10px 16px;
-      color: #c62828;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
+        background: rgba(242, 87, 87, 0.1);
+        border: 1px solid #F25757;
+        border-radius: 10px;
+        padding: 10px 16px;
+        color: #F25757;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
 
+        .btn {
+            color: #FBB13C;
+            display: inline-block;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 2px solid;
+            padding: 10px 20px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+            background: transparent;
+            position: relative;
+            transition: all 1s;
+            overflow: hidden;
+        }
 
-    .boton {
-      display: block;
-      width: 100%;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: white;
-      border: none;
-      padding: 13px;
-      border-radius: 25px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: opacity 0.2s;
-    }
+        .btn:hover {
+            color: white;
+        }
 
-    .boton:hover {
-      opacity: 0.9;
+        .btn::before {
+            content: "";
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            top: 0;
+            left: -40px;
+            transform: skewX(45deg);
+            background-color: #FBB13C;
+            z-index: -1;
+            transition: all 1s;
+        }
+
+        .btn:hover::before {
+            width: 160%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 0.85rem;
+            color: rgba(28, 27, 46, 0.5);
+            font-style: italic;
+        }
     }
-  </style>
+    </style>
 </head>
-<body>
 
-<h1> Bubble </h1>
-<p class="subtitulo"> Estudia sin estrés!</p>
+<header>
+    <h1> Bubble</h1>
+    <p> Paso 1 de 3: Cuéntanos sobre ti</p>
+</header>
 
-<div class="tarjeta">
-  <h2>Paso 1-- háblanos de ti</h2>
+<main>
+    {% if error %}
+    <div class="error">⚠ {{ error }}</div>
+    {% endif %}
 
-  <!-- si falta algo -->
-  {% if error %}
-  <div class="error"> {{ error }}</div>
-  {% endif %}
+  <form method="POST" action="{{ url_for('paso2') }}">
+    <section>
+        <h2> Tus datos </h2>
+        <label> Escribe tu nombre (opcional) </label>
+        <input type="text" name="nombre" placeholder="Ej: Francisca">
 
-  <form method="POST" action="/paso2">
+        <label>¿En qué curso estás? </label>
+        <select name="curso" recquired>
 
-    <label>Tu nombre (opcional)</label>
-    <input type="text" name="nombre" placeholder="Ej: Ana">
+            <option value="" disabled selected>Elige tu curso…</option>
+            <option>1º ESO</option>
+            <option>2º ESO</option>
+            <option>3º ESO</option>
+            <option>4º ESO</option>
+            <option>1º Bachillerato</option>
+            <option>Otro</option>
+        </select>
 
-    <label>En qué curso estás?</label>
-    <select name="curso" required>
-      <option value="" disabled selected>Elige tu curso…</option>
-      <option>1º ESO</option>
-      <option>2º ESO</option>
-      <option>3º ESO</option>
-      <option>4º ESO</option>
-      <option>1º Bachillerato</option>
-      <option>Otro</option>
-    </select>
+        <label>¿Cuántas horas puedes estudiar como máximo cada día? </label>
+        <select name="horas_max" recquired>
+            <option value="" disabled selected>Elige... </option>
+            <option value="1">1 hora</option>
+            <option value="2">2 horas</option>
+            <option value="3">3 horas</option>
+            <option value="4">4 horas o más</option>
+        </select>
 
-    <label>¿Qué asignaturas quieres estudiar? <small>(puedes elegir varias)</small></label>
-    <div class="grupo">
-      {% for a in asignaturas %}
-      <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}">
-      <label for="a{{ loop.index }}">{{ a }}</label>
-      {% endfor %}
-    </div>
+        <section>
+            <h2>Asignaturas</h2>
+            <label>¿Qué quieres estudiar? <small style="font-weight:400;">(puedes elegir varias)</small></label>
+            <div class="grupo">
+                {% for a in asignaturas %}
+                <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}">
+                <label for="a{{ loop.index }}">{{ a }}</label>
+                {% endfor %}
+            </div>
+        </section>
 
-    <label>Cuántas horas puedes estudiar como máximo cada día?</label>
-    <select name="horas_max" required>
-      <option value="" disabled selected>Elige…</option>
-      <option value="1">1 hora</option>
-      <option value="2">2 horas</option>
-      <option value="3">3 horas</option>
-      <option value="4">4 horas o más</option>
-    </select>
+        <section>
+            <h2>Preferencias de estudio</h2>
 
-    <label>Cómo prefieres estudiar?</label>
-    <div class="grupo">
-      <input type="radio" name="metodo" id="m1" value="cortas" required>
-      <label for="m1"> Sesiones cortas (30 min)</label>
+            <label>¿Cómo prefieres estudiar?</label>
+            <div class="grupo">
+                <input type="radio" name="metodo" id="m1" value="cortas" required>
+                <label for="m1">Sesiones cortas (30 min)</label>
+                <input type="radio" name="metodo" id="m2" value="largas">
+                <label for="m2">Sesiones largas (1 hora)</label>
+                <input type="radio" name="metodo" id="m3" value="normal">
+                <label for="m3">Sesiones normales (45 min)</label>
+            </div>
 
-      <input type="radio" name="metodo" id="m2" value="largas">
-      <label for="m2">Sesiones largas (1 hora)</label>
+            <label>¿Cuándo prefieres estudiar?</label>
+            <div class="grupo">
+                <input type="radio" name="momento" id="mn1" value="manana" required>
+                <label for="mn1">Por la mañana</label>
+                <input type="radio" name="momento" id="mn2" value="tarde">
+                <label for="mn2">Por la tarde</label>
+                <input type="radio" name="momento" id="mn3" value="indiferente">
+                <label for="mn3">Me da igual</label>
+            </div>
+        </section>
 
-      <input type="radio" name="metodo" id="m3" value="normal">
-      <label for="m3"> Sesiones normales (45 min)</label>
-    </div>
+        <section>
+            <h2>Horario del colegio</h2>
 
-    <label>Cuándo prefieres estudiar?</label>
-    <div class="grupo">
-      <input type="radio" name="momento" id="mn1" value="manana" required>
-      <label for="mn1"> Por la mañana</label>
+            <label>¿A qué hora empieza el colegio? <small style="font-weight:400;">(lunes a viernes)</small></label>
+            <select name="cole_entrada" required>
+                <option value="" disabled selected>Hora de entrada…</option>
+                <option value="07:00">07:00</option>
+                <option value="08:00">08:00</option>
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+            </select>
 
-      <input type="radio" name="momento" id="mn2" value="tarde">
-      <label for="mn2"> Por la tarde</label>
+            <label>¿A qué hora termina el colegio? <small style="font-weight:400;">(lunes a viernes)</small></label>
+            <select name="cole_salida" required>
+                <option value="" disabled selected>Hora de salida…</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+            </select>
+        </section>
 
-      <input type="radio" name="momento" id="mn3" value="indiferente">
-      <label for="mn3"> Me da igual</label>
-    </div>
+        <button type="submit" class="btn-submit">Siguiente →</button>
 
-    <!-- premarcar p2 -->
-    <label>A qué hora empieza el colegio? <small>(lunes a viernes)</small></label>
-    <select name="cole_entrada" required>
-      <option value="" disabled selected>Elige la hora de entrada…</option>
-      <option value="07:00">07:00</option>
-      <option value="08:00">08:00</option>
-      <option value="09:00">09:00</option>
-      <option value="10:00">10:00</option>
-    </select>
-
-    <label> A qué hora termina el colegio? <small> (lunes a viernes)</small></label>
-      <select name="cole_salida" required>
-      <option value="14:00">14:00</option>
-      <option value="15:00">15:00</option>
-      <option value="16:00">16:00</option>
-      <option value="17:00">17:00</option>
-      </select>
-    <button type="submit" class="boton">Siguiente →</button>
-
+    </section>
   </form>
-</div>
+</main>
+<footer>
+    <p>Creado por Celia Coto</p>
+</footer>
 
 </body>
 </html>

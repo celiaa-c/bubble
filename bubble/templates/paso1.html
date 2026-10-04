@@ -6,280 +6,294 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <title>Bubble — Paso 1</title>
+    <title>Scolarity — Paso 1</title>
   <style>
-   .josefin {
-            font-family: "Josefin Sans", sans-serif;
-            font-weight: 700;
-            font-style: normal;
-        }
-
-    body {
-            font-family: "Instrument Serif", serif;
-            background: #d9cfe6;
-            color: #1c1b2e;
-            min-height: 100vh;
+    :root {
+        --lila: #d9cfe6;
+        --oscuro: #1c1b2e;
+        --azul-gris: #93A8AC;
+        --coral: #F25757;
+        --amarillo: #FBB13C;
+        --seccion-bg: rgba(147, 168, 172, 0.6);
+        --seccion-borde: rgba(147, 168, 172, 0.5);
     }
-
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+    .josefin {
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 700;
+        font-style: normal;
+    }
+    body {
+        font-family: "Instrument Serif", serif;
+        background: var(--lila);
+        color: var(--oscuro);
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+    }
     header {
-            background: linear-gradient(135deg, #93A8AC, #F25757);
-            color: #ddd3e8;
-            padding: 70px 30px;
-            text-align: center;
-
-        }
-
-   header h1 {
-            font-family: "Josefin Sans", sans-serif;
-            font-weight: 700;
-            font-size: 2.2rem;
-            letter-spacing: 0.08em;
-            margin-bottom: 6px;
-        }
-
-   header p {
-     font-size: 1rem;
-     font-style: italic;
-   }
-
-   main {
-     padding: 40px 24px 64px;
-   }
-
-   section {
-    background: linear-gradient(135deg, rgba(147, 168, 172, 0.6), rgba(242, 87, 87, 0.6));
-    border: 1px solid rgba(147, 168, 172, 0.5);
-    border-radius: 20px;
-    padding: 24px;
-    margin-bottom: 24px;
-
-   }
-
-   section h2 {
-       font-family: "Josefin Sans", sans-serif;
-       font-weight: 700;
-       font-size: 0.85rem;
-       text-transform: uppercase;
-       color: #F25757;
-   }
-
-   label {
-       font-family: "Josefin Sans", sans-serif;
-       font-weight: 600;
-       font-size: 0.82rem;
-       margin-bottom: 6px;
-       color: #1c1b2e;
-   }
-
-
+        background: linear-gradient(135deg, var(--azul-gris), var(--coral));
+        color: #ddd3e8;
+        padding: 70px 30px;
+        text-align: center;
+    }
+    header h1 {
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 700;
+        font-size: 2.2rem;
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
+    }
+    header p {
+        font-size: 1rem;
+        font-style: italic;
+        margin: 0;
+    }
+    main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+    }
+    section {
+        background: linear-gradient(135deg, rgba(147, 168, 172, 0.6), rgba(242, 87, 87, 0.6));
+        border: 1px solid var(--seccion-borde);
+        border-radius: 20px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+    section h2 {
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--coral);
+        margin-top: 0;
+        margin-bottom: 14px;
+    }
+    label {
+        display: block;
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        color: var(--oscuro);
+    }
     select, input[type="text"] {
         width: 100%;
-        padding: 9px 14px;
-        border: 1px #93A8AC;
+        padding: 10px 14px;
+        border: 1px solid var(--azul-gris);
         border-radius: 10px;
-        font-family: "Instrument Serif", serif;
+        font-family: "Josefin Sans", sans-serif;
         font-size: 0.95rem;
         background: white;
-        color: #1c1b2e;
+        color: var(--oscuro);
         margin-bottom: 18px;
         transition: border-color 0.2s;
-        }
-
-    select:focus, input:focus{
-        border-color: #F25757;
-        outline: none;
-
     }
-
+    select:focus, input:focus {
+        border-color: var(--coral);
+        outline: none;
+    }
     .grupo {
-        gap: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
         margin-bottom: 18px;
     }
-
-    .grupo input { display: none; }
-
+    /* Ocultar visualmente los radios/checkboxes sin usar display: none para permitir validación nativa */
+    .grupo input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+    }
     .grupo label {
+        display: inline-block;
         background: white;
-        border: 1px #93A8AC;
+        border: 1px solid var(--azul-gris);
         border-radius: 20px;
-        padding: 7px 16px;
-        font-size: 0.82rem;
-        font-weight: 500;
+        padding: 8px 18px;
+        font-size: 0.85rem;
+        font-weight: 600;
         letter-spacing: 0.03em;
         margin: 0;
-        transition: all 0.2s;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        user-select: none;
+        color: var(--oscuro);
     }
-
+    .grupo label:hover {
+        background: rgba(242, 87, 87, 0.15);
+        border-color: var(--coral);
+        color: var(--coral);
+    }
     .grupo input:checked + label {
-       background: #F25757;
+        background: var(--coral);
+        border-color: var(--coral);
         color: white;
     }
-
-    .grupo label:hover {
-        background: #F25757;
-        color: #F25757;
+    .grupo input:focus-visible + label {
+        outline: 2px solid var(--coral);
+        outline-offset: 2px;
     }
-
     .error {
-        background: rgba(242, 87, 87, 0.1);
-        border: 1px solid #F25757;
+        background: rgba(242, 87, 87, 0.15);
+        border: 1px solid var(--coral);
         border-radius: 10px;
-        padding: 10px 16px;
-        color: #F25757;
-        margin-bottom: 16px;
-        font-size: 0.9rem;
-
-        .btn {
-            color: #FBB13C;
-            display: inline-block;
-            text-transform: uppercase;
-            text-decoration: none;
-            border: 2px solid;
-            padding: 10px 20px;
-            font-size: 17px;
-            cursor: pointer;
-            font-weight: bold;
-            background: transparent;
-            position: relative;
-            transition: all 1s;
-            overflow: hidden;
-        }
-
-        .btn:hover {
-            color: white;
-        }
-
-        .btn::before {
-            content: "";
-            position: absolute;
-            height: 100%;
-            width: 0%;
-            top: 0;
-            left: -40px;
-            transform: skewX(45deg);
-            background-color: #FBB13C;
-            z-index: -1;
-            transition: all 1s;
-        }
-
-        .btn:hover::before {
-            width: 160%;
-        }
-
-        footer {
-            text-align: center;
-            padding: 28px 24px;
-            font-size: 0.85rem;
-            color: rgba(28, 27, 46, 0.5);
-            font-style: italic;
-        }
+        padding: 12px 18px;
+        color: var(--coral);
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 600;
     }
-    </style>
+    .btn-submit {
+        display: inline-block;
+        color: var(--amarillo);
+        font-family: "Josefin Sans", sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 2px solid var(--amarillo);
+        padding: 12px 32px;
+        cursor: pointer;
+        background: transparent;
+        position: relative;
+        overflow: hidden;
+        transition: color 0.45s ease;
+        width: 100%;
+        border-radius: 8px;
+    }
+    .btn-submit:hover {
+        color: white;
+    }
+    .btn-submit::before {
+        content: "";
+        position: absolute;
+        height: 100%;
+        width: 0%;
+        top: 0;
+        left: -40px;
+        transform: skewX(45deg);
+        background-color: var(--amarillo);
+        z-index: -1;
+        transition: width 0.45s ease;
+    }
+    .btn-submit:hover::before {
+        width: 160%;
+    }
+    footer {
+        text-align: center;
+        padding: 28px 24px;
+        font-size: 0.85rem;
+        color: rgba(28, 27, 46, 0.5);
+        font-style: italic;
+    }
+  </style>
 </head>
-
+<body>
 <header>
-    <h1> Bubble</h1>
-    <p> Paso 1 de 3: Cuéntanos sobre ti</p>
+    <h1>Bubble</h1>
+    <p>Paso 1 de 3: Cuéntanos sobre ti</p>
 </header>
-
 <main>
-    {% if error %}
-    <div class="error">⚠ {{ error }}</div>
-    {% endif %}
-
-  <form method="POST" action="{{ url_for('paso2') }}">
+    <div id="error-box" class="error" style="{% if not error %}display: none;{% endif %}">
+        ⚠ <span id="error-text">{{ error }}</span>
+    </div>
+  <form id="formulario-paso1" method="POST" action="{{ url_for('paso2') }}">
     <section>
-        <h2> Tus datos </h2>
-        <label> Escribe tu nombre (opcional) </label>
-        <input type="text" name="nombre" placeholder="Ej: Francisca">
-
-        <label>¿En qué curso estás? </label>
-        <select name="curso" recquired>
-
-            <option value="" disabled selected>Elige tu curso…</option>
-            <option>1º ESO</option>
-            <option>2º ESO</option>
-            <option>3º ESO</option>
-            <option>4º ESO</option>
-            <option>1º Bachillerato</option>
-            <option>Otro</option>
+        <h2>Tus datos</h2>
+        <label for="nombre">Escribe tu nombre (opcional)</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Francisca" value="{{ form_data.nombre if form_data else '' }}">
+        <label for="curso">¿En qué curso estás?</label>
+        <select id="curso" name="curso" required>
+            <option value="" disabled {% if not form_data or not form_data.curso %}selected{% endif %}>Elige tu curso…</option>
+            {% for c in ["1º ESO", "2º ESO", "3º ESO", "4º ESO", "1º Bachillerato", "2º Bachillerato", "Otro"] %}
+            <option value="{{ c }}" {% if form_data and form_data.curso == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
         </select>
-
-        <label>¿Cuántas horas puedes estudiar como máximo cada día? </label>
-        <select name="horas_max" recquired>
-            <option value="" disabled selected>Elige... </option>
-            <option value="1">1 hora</option>
-            <option value="2">2 horas</option>
-            <option value="3">3 horas</option>
-            <option value="4">4 horas o más</option>
+        <label for="horas_max">¿Cuántas horas puedes estudiar como máximo cada día?</label>
+        <select id="horas_max" name="horas_max" required>
+            <option value="" disabled {% if not form_data or not form_data.horas_max %}selected{% endif %}>Elige...</option>
+            <option value="1" {% if form_data and form_data.horas_max =='1' %}selected{% endif %}>1 hora</option>
+            <option value="2" {% if not form_data or form_data.horas_max =='2' %}selected{% endif %}>2 horas</option>
+            <option value="3" {% if form_data and form_data.horas_max =='3' %}selected{% endif %}>3 horas</option>
+            <option value="4" {% if form_data and form_data.horas_max =='4' %}selected{% endif %}>4 horas o más</option>
         </select>
-
-        <section>
-            <h2>Asignaturas</h2>
-            <label>¿Qué quieres estudiar? <small style="font-weight:400;">(puedes elegir varias)</small></label>
-            <div class="grupo">
-                {% for a in asignaturas %}
-                <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}">
-                <label for="a{{ loop.index }}">{{ a }}</label>
-                {% endfor %}
-            </div>
-        </section>
-
-        <section>
-            <h2>Preferencias de estudio</h2>
-
-            <label>¿Cómo prefieres estudiar?</label>
-            <div class="grupo">
-                <input type="radio" name="metodo" id="m1" value="cortas" required>
-                <label for="m1">Sesiones cortas (30 min)</label>
-                <input type="radio" name="metodo" id="m2" value="largas">
-                <label for="m2">Sesiones largas (1 hora)</label>
-                <input type="radio" name="metodo" id="m3" value="normal">
-                <label for="m3">Sesiones normales (45 min)</label>
-            </div>
-
-            <label>¿Cuándo prefieres estudiar?</label>
-            <div class="grupo">
-                <input type="radio" name="momento" id="mn1" value="manana" required>
-                <label for="mn1">Por la mañana</label>
-                <input type="radio" name="momento" id="mn2" value="tarde">
-                <label for="mn2">Por la tarde</label>
-                <input type="radio" name="momento" id="mn3" value="indiferente">
-                <label for="mn3">Me da igual</label>
-            </div>
-        </section>
-
-        <section>
-            <h2>Horario del colegio</h2>
-
-            <label>¿A qué hora empieza el colegio? <small style="font-weight:400;">(lunes a viernes)</small></label>
-            <select name="cole_entrada" required>
-                <option value="" disabled selected>Hora de entrada…</option>
-                <option value="07:00">07:00</option>
-                <option value="08:00">08:00</option>
-                <option value="09:00">09:00</option>
-                <option value="10:00">10:00</option>
-            </select>
-
-            <label>¿A qué hora termina el colegio? <small style="font-weight:400;">(lunes a viernes)</small></label>
-            <select name="cole_salida" required>
-                <option value="" disabled selected>Hora de salida…</option>
-                <option value="13:00">13:00</option>
-                <option value="14:00">14:00</option>
-                <option value="15:00">15:00</option>
-                <option value="16:00">16:00</option>
-                <option value="17:00">17:00</option>
-            </select>
-        </section>
-
-        <button type="submit" class="btn-submit">Siguiente →</button>
-
     </section>
+    <section>
+        <h2>Asignaturas</h2>
+        <label>¿Qué quieres estudiar? <small style="font-weight:400;">(selecciona al menos una)</small></label>
+        <div class="grupo">
+            {% for a in asignaturas %}
+            <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}"
+                   {% if asignaturas_sel and a in asignaturas_sel %}checked{% endif %}>
+            <label for="a{{ loop.index }}">{{ a }}</label>
+            {% endfor %}
+        </div>
+    </section>
+    <section>
+        <h2>Preferencias de estudio</h2>
+        <label>¿Cómo prefieres estudiar?</label>
+        <div class="grupo">
+            <input type="radio" name="metodo" id="m1" value="cortas" {% if form_data and form_data.metodo =='cortas' %}checked{% endif %} required>
+            <label for="m1">Sesiones cortas (30 min)</label>
+            <input type="radio" name="metodo" id="m2" value="largas" {% if form_data and form_data.metodo =='largas' %}checked{% endif %}>
+            <label for="m2">Sesiones largas (1 hora)</label>
+            <input type="radio" name="metodo" id="m3" value="normal" {% if not form_data or form_data.metodo =='normal' or not form_data.metodo %}checked{% endif %}>
+            <label for="m3">Sesiones normales (45 min)</label>
+        </div>
+        <label>¿Cuándo prefieres estudiar?</label>
+        <div class="grupo">
+            <input type="radio" name="momento" id="mn1" value="manana" {% if form_data and form_data.momento =='mañana' %}checked{% endif %} required>
+            <label for="mn1">Por la mañana</label>
+            <input type="radio" name="momento" id="mn2" value="tarde" {% if form_data and form_data.momento =='tarde' %}checked{% endif %}>
+            <label for="mn2">Por la tarde</label>
+            <input type="radio" name="momento" id="mn3" value="indiferente" {% if not form_data or form_data.momento =='indiferente' or not form_data.momento %}checked{% endif %}>
+            <label for="mn3">Me da igual</label>
+        </div>
+    </section>
+    <section>
+        <h2>Horario del colegio</h2>
+        <label for="cole_entrada">¿A qué hora empieza el colegio? <small style="font-weight:400;">(lunes a viernes)</small></label>
+        <select id="cole_entrada" name="cole_entrada" required>
+            <option value="" disabled {% if not form_data or not form_data.cole_entrada %}selected{% endif %}>Hora de entrada…</option>
+            {% for h in ["07:00", "08:00", "09:00", "10:00"] %}
+            <option value="{{ h }}" {% if (form_data and form_data.cole_entrada == h) or (not form_data and h =="08:00") %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+        <label for="cole_salida">¿A qué hora termina el colegio? <small style="font-weight:400;">(lunes a viernes)</small></label>
+        <select id="cole_salida" name="cole_salida" required>
+            <option value="" disabled {% if not form_data or not form_data.cole_salida %}selected{% endif %}>Hora de salida…</option>
+            {% for h in ["13:00", "14:00", "15:00", "16:00", "17:00"] %}
+            <option value="{{ h }}" {% if (form_data and form_data.cole_salida == h) or (not form_data and h =="15:00") %}selected{% endif %}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </section>
+    <button type="submit" class="btn-submit">Siguiente →</button>
   </form>
 </main>
 <footer>
     <p>Creado por Celia Coto</p>
 </footer>
+<script>
 
+document.getElementById('formulario-paso1').addEventListener('submit', function(e) {
+    const asignaturas = document.querySelectorAll('input[name="asignaturas"]:checked');
+    if (asignaturas.length === 0) {
+        e.preventDefault();
+        const errorBox = document.getElementById('error-box');
+        const errorText = document.getElementById('error-text');
+        errorText.textContent = 'Por favor, selecciona al menos una asignatura.';
+        errorBox.style.display = 'block';
+        errorBox.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+</script>
 </body>
 </html>

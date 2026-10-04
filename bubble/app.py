@@ -8,15 +8,15 @@ app = Flask(__name__)
 def bienvenida():
     return render_template("index.html")
 
-# p1
 @app.route("/cuestionario")
 def inicio():
-    return render_template("paso1.html", asignaturas=ASIGNATURAS, error=None)
+    return render_template("paso1.html", asignaturas=ASIGNATURAS, error=None, form_data={}, asignaturas_sel=[])
 
 
-#p2
+
 @app.route("/paso2", methods=["GET", "POST"])
 def paso2():
+
     asignaturas = request.form.getlist("asignaturas")
     metodo      = request.form.get("metodo", "")
     momento     = request.form.get("momento", "")

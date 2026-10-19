@@ -189,6 +189,43 @@
         }
 
         .btn-volver:hover::before { width: 160%; }
+/* boton de imprimirrr */
+
+        .btn-desc {
+          display: inline-block;
+          color: var(--amarillo);
+          font-family: "Josefin Sans", sans-serif;
+          font-weight: 700;
+          font-size: 0.88rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          text-decoration: none;
+          border: 2px solid var(--amarillo);
+          padding: 8px 20px;
+          cursor: pointer;
+          background: transparent;
+          position: relative;
+          overflow: hidden;
+          transition: color 0.45s ease;
+          border-radius: 8px;
+}
+
+  .btn-desc:hover { color: white; }
+
+  .btn-desc::before {
+      content: "";
+      position: absolute;
+      height: 100%;
+      width: 0%;
+      top: 0;
+      left: -40px;
+      transform: skewX(45deg);
+      background-color: var(--amarillo);
+      z-index: -1;
+      transition: width 0.45s ease;
+  }
+
+  .btn-volver:hover::before { width: 160%; }
 
         footer {
             text-align: center;
@@ -198,6 +235,13 @@
             color: rgba(28, 27, 46, 0.5);
             font-style: italic;
         }
+    @media print {
+    .no-print, header p, footer { display: none !important; }
+    body { background: white !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    table { page-break-inside: avoid; width: 100%; }
+@page { size: A4 landscape; margin: 1cm; }
+}
 
   </style>
 </head>
@@ -264,7 +308,9 @@
         </tbody>
       </table>
     </div>
-
+    <div class="acciones no-print">
+    <button type="button" class="btn-desc" onclick="window.print()"> ¡Descarga tu horario! (PDF)</button>
+    </div>
     <div class="acciones">
       <a href="/" class="btn-volver">Crear otro horario</a>
     </div>
@@ -274,6 +320,24 @@
 <footer>
   <p>Bubble — Planificador de estudio</p>
 </footer>
+
+<script>
+function descargarCSV() {
+    const tabla = document.querySelector('table');
+    const filas = [...tabla.querySelectorAll('tr')].map(tr =>
+        [...tr.querySelectorAll('th, td')]
+            .map(c => '"' + c.innerText.trim().replace(/"/g, '""') + '"')
+            .join(',')
+    );
+    const csv = '\uFEFF' + filas.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'horario-bubble.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+</script>
 
 </body>
 </html>

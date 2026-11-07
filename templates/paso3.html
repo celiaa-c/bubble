@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <title>Scolarity — Tu horario</title>
+    <title>Scolary — Tu horario</title>
     <style>
 
         :root {
@@ -225,7 +225,7 @@
       transition: width 0.45s ease;
   }
 
-  .btn-volver:hover::before { width: 160%; }
+  .btn-desc:hover::before { width: 160%; }
 
         footer {
             text-align: center;
@@ -248,7 +248,7 @@
 <body>
 
 <header>
-  <h1>Bubble</h1>
+  <h1>Scolary</h1>
   <p>¡Plan semanal completado!</p>
 </header>
 
@@ -311,33 +311,16 @@
     <div class="acciones no-print">
     <button type="button" class="btn-desc" onclick="window.print()"> ¡Descarga tu horario! (PDF)</button>
     </div>
-    <div class="acciones">
+    <div class="acciones no-print">
       <a href="/" class="btn-volver">Crear otro horario</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>Bubble — Planificador de estudio</p>
+  <p>Scolary — Planificador de estudio</p>
 </footer>
 
-<script>
-function descargarCSV() {
-    const tabla = document.querySelector('table');
-    const filas = [...tabla.querySelectorAll('tr')].map(tr =>
-        [...tr.querySelectorAll('th, td')]
-            .map(c => '"' + c.innerText.trim().replace(/"/g, '""') + '"')
-            .join(',')
-    );
-    const csv = '\uFEFF' + filas.join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'horario-bubble.csv';
-    a.click();
-    URL.revokeObjectURL(a.href);
-}
-</script>
 
 </body>
 </html>

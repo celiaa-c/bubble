@@ -1,3 +1,4 @@
+import os
 
 from flask import Flask, render_template, request
 from logica import ASIGNATURAS, DIAS, HORAS, generar_horario
@@ -82,5 +83,4 @@ def resultado():
 
 
 if __name__ == "__main__":
-
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

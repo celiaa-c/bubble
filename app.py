@@ -61,7 +61,9 @@ def resultado():
     asignaturas = request.form.getlist("asignaturas")
     bloqueados  = set(request.form.getlist("bloqueado"))  # ej: {"Lunes|08:00", ...}
 
-    horario, duracion = generar_horario(asignaturas, horas_max, metodo, momento, bloqueados)
+    cole_salida = request.form.get("cole_salida", "15:00")
+
+    horario, duracion = generar_horario(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida)
 
     total_sesiones = len(horario)
     total_horas    = round(total_sesiones * duracion / 60, 1)

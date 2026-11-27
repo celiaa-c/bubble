@@ -10,6 +10,12 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 
 HORAS = [f"{h:02d}:00" for h in range(7, 23)]
 
+# Ventana en la que se permite estudiar.
+# Las cadenas "HH:00" se comparan bien con < y >= porque tienen siempre dos dígitos.
+DIAS_COLE          = DIAS[:5]   # lunes a viernes
+HORA_FIN_ESTUDIO   = "21:00"    # ninguna sesión empieza a esta hora ni después
+HORA_INICIO_FINDE  = "09:00"    # sábado y domingo no hay cole: no empezar de madrugada
+
 COLORES = [
     "#cce5ff", "#d4edda", "#fff3cd", "#f8d7da",
     "#e2d9f3", "#d1ecf1", "#fde8d8", "#d6f5d6",
@@ -18,7 +24,17 @@ COLORES = [
 
 
 
-def generar_horario(asignaturas, horas_max, metodo, momento, bloqueados):
+def horas_de_estudio(dia, cole_salida):
+    """Horas en las que se puede colocar estudio ese día.
+
+    De lunes a viernes: desde que termina el cole hasta HORA_FIN_ESTUDIO.
+    Fin de semana: desde HORA_INICIO_FINDE hasta HORA_FIN_ESTUDIO.
+    """
+    inicio = cole_salida if dia in DIAS_COLE else HORA_INICIO_FINDE
+    return [h for h in HORAS if inicio <= h < HORA_FIN_ESTUDIO]
+
+
+def generar_horario(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida="15:00"):
     """
         Recorre los días y horas libres y coloca sesiones de estudio.
 
@@ -28,6 +44,7 @@ def generar_horario(asignaturas, horas_max, metodo, momento, bloqueados):
           metodo      — "cortas", "largas" o "normal"
           momento     — "manana", "tarde" o "indiferente"
           bloqueados  — conjunto de celdas ocupadas, ej: {"Lunes|08:00", ...}
+          cole_salida — hora a la que termina el cole, ej: "15:00"
 
         Devuelve:
           horario  — diccionario { "Lunes|08:00": {asig, color}, ... }
@@ -45,16 +62,15 @@ def generar_horario(asignaturas, horas_max, metodo, momento, bloqueados):
     sesiones_por_dia = max(1, int(horas_max * 60 / duracion))
 
 
-    if momento == "tarde":
-        horas_en_orden = list(reversed(HORAS))
-    else:
-        horas_en_orden = HORAS
-
     horario = {}
     indice_asig = 0
 
     for dia in DIAS:
         sesiones_hoy = 0
+
+        horas_en_orden = horas_de_estudio(dia, cole_salida)
+        if momento == "tarde":
+            horas_en_orden.reverse()
 
         for hora in horas_en_orden:
             if sesiones_hoy >= sesiones_por_dia:

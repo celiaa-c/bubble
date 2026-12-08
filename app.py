@@ -21,19 +21,24 @@ def paso2():
     asignaturas = request.form.getlist("asignaturas")
     metodo      = request.form.get("metodo", "")
     momento     = request.form.get("momento", "")
+    form_data   = request.form.to_dict()  # nombre, curso, horas_max, metodo, momento, cole_entrada, cole_salida
 
 
     if not asignaturas:
         return render_template(
             "paso1.html",
             asignaturas=ASIGNATURAS,
-            error="Por favor, selecciona al menos una asignatura."
+            error="Por favor, selecciona al menos una asignatura.",
+            form_data=form_data,
+            asignaturas_sel=asignaturas
         )
     if not metodo or not momento:
         return render_template(
             "paso1.html",
             asignaturas=ASIGNATURAS,
-            error="Por favor, responde todas las preguntas."
+            error="Por favor, responde todas las preguntas.",
+            form_data=form_data,
+            asignaturas_sel=asignaturas
         )
 
     return render_template(

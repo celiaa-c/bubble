@@ -9,13 +9,21 @@ Plazos: 1 de marzo y 1 de junio.
 Python 3.14.2
 Flask 3.1.3
 Werkzeug 3.1.9
-- BD: [...]
+- BD: ninguna por ahora (los datos viajan en formularios entre pasos)
 - Servidor: gunicorn
 
 ## Comandos
-- Arrancar en local: [comando exacto]
-- Tests: tests actuales con pytest en scheduler.py
-- Entry point de gunicorn: [módulo:app, p. ej. app:app]   <- por el error que tuviste
+- Instalar: `python -m venv venv`, activarlo y `pip install -r requirements-dev.txt` (en producción basta `requirements.txt`)
+- Arrancar en local: `python app.py` (añade `FLASK_DEBUG=1` para modo desarrollo)
+- Tests: `pytest` desde la raíz (los tests están en `tests/`, la config en `pytest.ini`)
+- Entry point de gunicorn: `gunicorn app:app`
+
+## Estructura
+- `app.py`: rutas de Flask (`/`, `/cuestionario`, `/paso2`, `/resultado`)
+- `logica.py`: constantes y `generar_horario()`, que es lo que usa la app
+- `scheduler.py`: utilidades de tiempo (`a_min`, `a_horas`, `repartir_huecos`); aún no conectadas a la app
+- `templates/`: `index.html` y `paso1-3.html`
+- `tests/` y `docs/`
 
 
 ## Convenciones
@@ -36,4 +44,5 @@ Estilo será juvenil, contemplando el uso de pixel art, colores entre azul, verd
 
 ## Estado actual
 - MVP más basico, permite crear horarios basándose en información adquirida en una tabla rellenada por el usuario
+- Pendiente conocido: `cole_entrada` se recoge pero `generar_horario()` no lo usa; `/resultado` no valida la entrada (un POST manual con `horas_max` no numérico o sin asignaturas da error 500).
 - Objetivos siguientes: adaptar errores en el horario, convertir el resultado final en horas de comienzo y fin. déspues de eso, comenzar con la creación de perfiles, lo cual te detallaré en su momento.

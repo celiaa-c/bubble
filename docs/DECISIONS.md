@@ -1,0 +1,17 @@
+# Decisiones
+
+Registro corto de decisiones. Formato: fecha, decisión, motivo.
+Donde el motivo no está documentado, aparece como **por confirmar** (lo completa Celia; no se infiere).
+
+## 2026-12-08: tests en `tests/` y `pytest` solo como dependencia de desarrollo
+- **Decisión:** los tests viven en `tests/test_*.py`, `pytest.ini` define `pythonpath = .` y `testpaths = tests`,
+  y `pytest` se instala desde `requirements-dev.txt`, no desde `requirements.txt`.
+- **Motivo:** `scheduler.py` hacía `import pytest` en el código de la app, y `pytest` a secas no encontraba los tests.
+  Así el servidor no instala `pytest` y los tests se descubren solos.
+
+## Decisiones ya tomadas en el código (motivo por confirmar)
+- **Sin base de datos** en el MVP; los datos pasan entre pasos con campos de formulario.
+  Motivo: por confirmar. Cambiará al llegar los perfiles.
+- **Lógica de horarios separada de las rutas** (`logica.py` frente a `app.py`). Motivo: por confirmar.
+- **Servidor de producción: gunicorn**, con entry point `app:app`.
+- **`FLASK_DEBUG` se activa solo con la variable de entorno** (`app.py`), no está fijo en el código.

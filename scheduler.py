@@ -21,3 +21,23 @@ def repartir_huecos(inicio, fin, sesion, descanso, max_sesiones):
         t += sesion + descanso
 
     return sesiones
+
+
+def huecos_libres(dia, bloqueados, desde, hasta: str = "21:00"):
+    """Devuelve los intervalos libres de un día, como lista de (inicio, fin)."""
+    libres = []
+    hueco_inicio = None
+
+    for t in range(a_min(desde), a_min(hasta), 60):
+        celda = f"{dia}|{a_horas(t)}"
+        if celda not in bloqueados:
+            if hueco_inicio is None:
+                hueco_inicio = t
+        elif hueco_inicio is not None:
+            libres.append((a_horas(hueco_inicio), a_horas(t)))
+            hueco_inicio = None
+
+    if hueco_inicio is not None:
+        libres.append((a_horas(hueco_inicio), hasta))
+
+    return libres

@@ -15,3 +15,8 @@ Donde el motivo no está documentado, aparece como **por confirmar** (lo complet
 - **Lógica de horarios separada de las rutas** (`logica.py` frente a `app.py`). Motivo: por confirmar.
 - **Servidor de producción: gunicorn**, con entry point `app:app`.
 - **`FLASK_DEBUG` se activa solo con la variable de entorno** (`app.py`), no está fijo en el código.
+
+## 2026-12-14: repartir huecos, huecos libres hecho. descansos?
+- Descansos 10 min modo básico, cambia con los perfiles
+- perfil medusa: 1h- 15 min, perfil delfin: 40-10 min, perfil que no puede concentrarse mucho: 25-5
+- horas max por dia

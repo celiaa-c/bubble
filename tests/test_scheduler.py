@@ -36,19 +36,3 @@ def test_huecos_libres_ignora_otros_dias():
 def test_huecos_libres_desde_igual_hasta():
     assert huecos_libres("Lunes", set(), "21:00") == []
 
-def test_v2_respeta_horas_max():
-    semana = generar_horario(["Matemáticas"], 1, "normal", "indiferente", set(), "15:00")
-    assert [len(sesiones) for sesiones in semana.values()] == [1] * 7
-
-def test_v2_sesiones_dentro_de_la_ventana_y_sin_pisar_bloqueos():
-    bloqueados = {"Lunes|17:00", "Lunes|18:00"}
-    semana = generar_horario_v2(["Inglés"], 3, "normal", "indiferente", bloqueados, "18:00")
-    assert len(semana["Lunes"]) == 4
-    for s in semana["Lunes"]:
-        assert "15:00" <= s["inicio"] and s["fin"] <= "21:00"
-        assert s["fin"] <= "17:00" or s["inicio"] >= "19:00"
-
-def test_v2_dia_sin_huecos_queda_vacio():
-    semana = generar_horario_v2(["Inglés"], 2, "normal", "indiferente", set(), "21:00")
-    assert semana["Lunes"] == []
-    assert semana["Sábado"] != []

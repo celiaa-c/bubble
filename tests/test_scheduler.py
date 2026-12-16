@@ -1,4 +1,5 @@
 from scheduler import repartir_huecos, huecos_libres
+from logica import generar_horario_v2
 
 
 def test_repartir_huecos_1():
@@ -34,3 +35,4 @@ def test_huecos_libres_ignora_otros_dias():
 
 def test_huecos_libres_desde_igual_hasta():
     assert huecos_libres("Lunes", set(), "21:00") == []
+

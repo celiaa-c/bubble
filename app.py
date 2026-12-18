@@ -1,7 +1,8 @@
 import os
 
 from flask import Flask, render_template, request
-from logica import ASIGNATURAS, DIAS, HORAS, generar_horario
+from logica import ASIGNATURAS, DIAS, DURACION_POR_METODO, HORAS, generar_horario_v2
+from scheduler import a_min
 
 app = Flask(__name__)
 
@@ -68,23 +69,24 @@ def resultado():
 
     cole_salida = request.form.get("cole_salida", "15:00")
 
-    horario, duracion = generar_horario(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida)
+    semana   = generar_horario_v2(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida)
+    duracion = DURACION_POR_METODO.get(metodo, 50)
 
-    total_sesiones = len(horario)
-    total_horas    = round(total_sesiones * duracion / 60, 1)
+    # semana = {"Lunes": [{"inicio": "15:00", "fin": "15:50", "asig": ..., "color": ...}, ...], ...}
+    sesiones       = [s for dia in DIAS for s in semana[dia]]
+    total_sesiones = len(sesiones)
+    total_minutos  = sum(a_min(s["fin"]) - a_min(s["inicio"]) for s in sesiones)
+    total_horas    = round(total_minutos / 60, 1)
 
     return render_template(
         "paso3.html",
         nombre          = nombre,
         dias            = DIAS,
-        horas           = HORAS,
         asignaturas_str = ", ".join(asignaturas),
         duracion        = duracion,
         total_sesiones  = total_sesiones,
         total_horas     = total_horas,
-        bloqueados      = bloqueados,
-        horario         = horario,
-
+        semana          = semana,
     )
 
 

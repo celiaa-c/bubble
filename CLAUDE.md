@@ -20,8 +20,8 @@ Werkzeug 3.1.9
 
 ## Estructura
 - `app.py`: rutas de Flask (`/`, `/cuestionario`, `/paso2`, `/resultado`)
-- `logica.py`: constantes y `generar_horario()`, que es lo que usa la app
-- `scheduler.py`: utilidades de tiempo (`a_min`, `a_horas`, `repartir_huecos`); aún no conectadas a la app
+- `logica.py`: constantes y `generar_horario_v2()`, que es lo que usa la app (devuelve `semana`: sesiones por día con `inicio`, `fin`, `asig`, `color`)
+- `scheduler.py`: utilidades de tiempo (`a_min`, `a_horas`, `repartir_huecos`, `huecos_libres`) que usa `logica.py`
 - `templates/`: `index.html` y `paso1-3.html`
 - `tests/` y `docs/`
 
@@ -44,5 +44,5 @@ Estilo será juvenil, contemplando el uso de pixel art, colores entre azul, verd
 
 ## Estado actual
 - MVP más basico, permite crear horarios basándose en información adquirida en una tabla rellenada por el usuario
-- Pendiente conocido: `cole_entrada` se recoge pero `generar_horario()` no lo usa; `/resultado` no valida la entrada (un POST manual con `horas_max` no numérico o sin asignaturas da error 500).
+- Pendiente conocido: `cole_entrada` se recoge pero `generar_horario_v2()` no lo usa; `/resultado` no valida la entrada (un POST manual con `horas_max` no numérico o sin asignaturas da error 500).
 - Objetivos siguientes: adaptar errores en el horario, convertir el resultado final en horas de comienzo y fin. déspues de eso, comenzar con la creación de perfiles, lo cual te detallaré en su momento.

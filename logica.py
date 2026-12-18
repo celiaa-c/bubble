@@ -22,20 +22,6 @@ COLORES = [
 ]
 
 
-
-def horas_de_estudio(dia, cole_salida):
-    """Horas en las que se puede colocar estudio ese día.
-
-    De lunes a viernes: desde que termina el cole hasta HORA_FIN_ESTUDIO.
-    Fin de semana: desde HORA_INICIO_FINDE hasta HORA_FIN_ESTUDIO.
-    """
-    inicio = cole_salida if dia in DIAS_COLE else HORA_INICIO_FINDE
-    return [h for h in HORAS if inicio <= h < HORA_FIN_ESTUDIO]
-
-
-
-
-
 DESCANSO_MIN = {"cortas": 5, "normal": 10, "largas": 15}
 DURACION_POR_METODO = {"cortas": 25, "normal": 50, "largas": 75}
 def generar_horario_v2(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida="15:00"):

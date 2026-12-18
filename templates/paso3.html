@@ -98,14 +98,26 @@
             margin-bottom: 24px;
         }
 
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            min-width: 650px;
-            background: rgba(255, 255, 255, 0.15);
+        /* Una columna por día */
+        .semana {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            min-width: 700px;
         }
 
-        th {
+        .dia {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(147, 168, 172, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-bottom: 6px;
+        }
+
+        .dia h3 {
             background: linear-gradient(135deg, var(--azul-gris), var(--coral));
             color: white;
             font-family: "Josefin Sans", sans-serif;
@@ -113,41 +125,38 @@
             letter-spacing: 0.05em;
             padding: 10px 5px;
             text-align: center;
+            margin: 0;
         }
 
-        td {
-            padding: 5px 3px;
-            border: 1px solid rgba(147, 168, 172, 0.3);
+        .libre {
+            color: rgba(28, 27, 46, 0.3);
             text-align: center;
             font-size: 0.8rem;
-            vertical-align: middle;
+            padding: 6px 0;
         }
 
-        .hora-col {
+        .sesion {
+            border-radius: 6px;
+            margin: 0 5px;
+            padding: 6px 4px;
+            text-align: center;
+            color: #1c1b2e;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .sesion .horas {
+            display: block;
             font-family: "Josefin Sans", sans-serif;
             font-size: 0.72rem;
             letter-spacing: 0.04em;
-            color: rgba(28, 27, 46, 0.6);
-            padding: 4px 10px;
-            white-space: nowrap;
             font-weight: 600;
+            color: rgba(28, 27, 46, 0.7);
         }
 
-        .libre     { color: rgba(28, 27, 46, 0.3); }
-        .bloqueado {
-            background: rgba(242, 87, 87, 0.18);
-            color: var(--coral);
-            font-family: "Josefin Sans", sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-        }
-        .estudio {
-            border-radius: 6px;
+        .sesion .asig {
+            display: block;
             font-weight: bold;
-            padding: 6px 4px;
             font-size: 0.78rem;
-            color: #1c1b2e;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
 
         .acciones {
@@ -239,7 +248,7 @@
     .no-print, header p, footer { display: none !important; }
     body { background: white !important; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    table { page-break-inside: avoid; width: 100%; }
+    .semana { page-break-inside: avoid; width: 100%; min-width: 0; }
 @page { size: A4 landscape; margin: 1cm; }
 }
 
@@ -272,41 +281,21 @@
     </div>
 
     <div class="scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Hora</th>
-            {% for dia in dias %}
-            <th>{{ dia }}</th>
-            {% endfor %}
-          </tr>
-        </thead>
-        <tbody>
-          {% for hora in horas %}
-          <tr>
-            <td class="hora-col">{{ hora }}</td>
-
-            {% for dia in dias %}
-              {% set clave = dia + "|" + hora %}
-
-              {% if clave in bloqueados %}
-                <td class="bloqueado">Ocupado</td>
-
-              {% elif clave in horario %}
-                {% set info = horario[clave] %}
-                <td class="estudio" style="background: {{ info.color }};">
-                   {{ info.asig }}
-                </td>
-
-              {% else %}
-                <td class="libre">—</td>
-              {% endif %}
-
-            {% endfor %}
-          </tr>
+      <div class="semana">
+        {% for dia in dias %}
+        <div class="dia">
+          <h3>{{ dia }}</h3>
+          {% for s in semana[dia] %}
+          <div class="sesion" style="background: {{ s.color }};">
+            <span class="horas">{{ s.inicio }}–{{ s.fin }}</span>
+            <span class="asig">{{ s.asig }}</span>
+          </div>
+          {% else %}
+          <div class="libre">—</div>
           {% endfor %}
-        </tbody>
-      </table>
+        </div>
+        {% endfor %}
+      </div>
     </div>
     <div class="acciones no-print">
     <button type="button" class="btn-desc" onclick="window.print()"> ¡Descarga tu horario! (PDF)</button>

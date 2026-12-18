@@ -56,18 +56,73 @@ def paso2():
         horas        = HORAS
     )
 
+METODOS  = tuple(DURACION_POR_METODO)    # ("cortas", "normal", "largas")
+MOMENTOS = ("manana", "tarde", "indiferente")
+
+
+def validar_resultado(form):
+    """Comprueba los datos que llegan a /resultado.
+
+    Devuelve (datos, None) si todo es válido, o (None, mensaje) si no.
+    Los valores que faltan toman el mismo valor por defecto que antes.
+    """
+    try:
+        horas_max = float(form.get("horas_max", 2))
+    except ValueError:
+        return None, "Las horas máximas por día no son válidas."
+    # Si es "nan" o "inf", esta comparación también falla y lo rechaza.
+    if not 0 < horas_max <= 24:
+        return None, "Las horas máximas por día no son válidas."
+
+    metodo = form.get("metodo", "normal")
+    if metodo not in METODOS:
+        return None, "El método de estudio no es válido."
+
+    momento = form.get("momento", "indiferente")
+    if momento not in MOMENTOS:
+        return None, "El momento de estudio no es válido."
+
+    asignaturas = form.getlist("asignaturas")
+    if not asignaturas:
+        return None, "Por favor, selecciona al menos una asignatura."
+    if any(a not in ASIGNATURAS for a in asignaturas):
+        return None, "Hay una asignatura que no es válida."
+
+    cole_salida = form.get("cole_salida", "15:00")
+    if cole_salida not in HORAS:
+        return None, "La hora de salida del colegio no es válida."
+
+    return {
+        "horas_max":   horas_max,
+        "metodo":      metodo,
+        "momento":     momento,
+        "asignaturas": asignaturas,
+        "cole_salida": cole_salida,
+    }, None
+
+
 #p3
 @app.route("/resultado", methods=["POST"])
 def resultado():
 
+    datos, error = validar_resultado(request.form)
+    if error:
+        return render_template(
+            "paso1.html",
+            asignaturas=ASIGNATURAS,
+            error=error,
+            form_data=request.form.to_dict(),
+            asignaturas_sel=request.form.getlist("asignaturas")
+        ), 400
+
     nombre      = request.form.get("nombre", "")
-    horas_max   = float(request.form.get("horas_max", 2))
-    metodo      = request.form.get("metodo", "normal")
-    momento     = request.form.get("momento", "indiferente")
-    asignaturas = request.form.getlist("asignaturas")
+    horas_max   = datos["horas_max"]
+    metodo      = datos["metodo"]
+    momento     = datos["momento"]
+    asignaturas = datos["asignaturas"]
     bloqueados  = set(request.form.getlist("bloqueado"))  # ej: {"Lunes|08:00", ...}
 
-    cole_salida = request.form.get("cole_salida", "15:00")
+    cole_salida = datos["cole_salida"]
 
     semana   = generar_horario_v2(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida)
     duracion = DURACION_POR_METODO.get(metodo, 50)

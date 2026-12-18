@@ -44,5 +44,6 @@ Estilo será juvenil, contemplando el uso de pixel art, colores entre azul, verd
 
 ## Estado actual
 - MVP más basico, permite crear horarios basándose en información adquirida en una tabla rellenada por el usuario
-- Pendiente conocido: `cole_entrada` se recoge pero `generar_horario_v2()` no lo usa; `/resultado` no valida la entrada (un POST manual con `horas_max` no numérico o sin asignaturas da error 500).
+- Pendiente conocido: `cole_entrada` se recoge pero `generar_horario_v2()` no lo usa.
+- `/resultado` valida su entrada con `validar_resultado()` (app.py): si algo no es válido devuelve `paso1.html` con el error y código 400. `/paso2` valida menos (solo comprueba que haya asignaturas, método y momento).
 - Objetivos siguientes: adaptar errores en el horario, convertir el resultado final en horas de comienzo y fin. déspues de eso, comenzar con la creación de perfiles, lo cual te detallaré en su momento.

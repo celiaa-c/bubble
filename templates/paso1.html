@@ -242,11 +242,11 @@
         <label>¿Cómo prefieres estudiar?</label>
         <div class="grupo">
             <input type="radio" name="metodo" id="m1" value="cortas" {% if form_data and form_data.metodo =='cortas' %}checked{% endif %} required>
-            <label for="m1">Sesiones cortas (30 min)</label>
+            <label for="m1">Sesiones cortas (25 min)</label>
             <input type="radio" name="metodo" id="m2" value="largas" {% if form_data and form_data.metodo =='largas' %}checked{% endif %}>
-            <label for="m2">Sesiones largas (1 hora)</label>
+            <label for="m2">Sesiones largas (75 min)</label>
             <input type="radio" name="metodo" id="m3" value="normal" {% if not form_data or form_data.metodo =='normal' or not form_data.metodo %}checked{% endif %}>
-            <label for="m3">Sesiones normales (45 min)</label>
+            <label for="m3">Sesiones normales (50 min)</label>
         </div>
         <label>¿Cuándo prefieres estudiar?</label>
         <div class="grupo">

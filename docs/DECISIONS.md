@@ -20,3 +20,10 @@ Donde el motivo no está documentado, aparece como **por confirmar** (lo complet
 - Descansos 10 min modo básico, cambia con los perfiles
 - perfil medusa: 1h- 15 min, perfil delfin: 40-10 min, perfil que no puede concentrarse mucho: 25-5
 - horas max por dia
+
+## 2026-12-23 pesos, organización
+2 niveles de asignatura: 1= Normal, 2= Prioritario:
+- mínimo de una sesión por asignatura no prioritaria
+- división depende de las asignaturas y huecos presentes, metodo de mayor resto (Hamilton): cada asignatura se le asigna un peso, peso se multiplica por numero de sesiones, cada sesion se queda con el numero entero (ej: 3,2 = 3)
+  *ej*: 14 huecos, dos asignaturas, mates prioritarias: 9/14 = 0.64 = 64% peso)
+- intercaladas uniformemente, nunca dos veces seguida

@@ -117,9 +117,9 @@ def intercalar(plazas, sesiones=None):
       - hazlo determinista: ante un empate, el orden del dict decide.
     """
 
-    restantes = {sesiones in plazas.items() if sesiones > 0}
+    restantes = {asig: n for asig, n in plazas.items() if n > 0}
     total = sum(restantes.values())
-    raise NotImplementedError
+
 
 
 def repartir_asignaturas(pesos, n):
@@ -128,7 +128,7 @@ def repartir_asignaturas(pesos, n):
     Errores (ValueError): n < 0, algún peso <= 0, n > 0 y pesos vacío.
     n == 0 devuelve [].
     """
-    raise NotImplementedError
+
 
 
 # ── Reparto de asignaturas ──────────────────────────────────────────────────

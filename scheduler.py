@@ -147,15 +147,7 @@ def _validar_reparto(pesos, n):
 
 
 def contar_sesiones(pesos, n):
-    """Cuántas sesiones le toca a cada asignatura (método del mayor resto).
 
-    pesos: dict {asignatura: peso}, pesos > 0; el orden del dict es el del formulario.
-    n: total de sesiones de la semana.
-    Devuelve: dict {asignatura: sesiones} con las mismas claves y suma == n.
-
-    Desempates: mayor decimal, luego mayor peso, luego la primera del formulario.
-    Si n >= nº de asignaturas, todas tienen al menos 1 sesión.
-    """
     _validar_reparto(pesos, n)
     nombres = list(pesos)
     if not nombres:

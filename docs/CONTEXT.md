@@ -20,7 +20,7 @@ Si falta algo en el paso 1, `/paso2` vuelve a mostrar `paso1.html` con el error.
 ## Archivos
 - `app.py`: rutas de Flask. Sin lógica de horarios.
 - `logica.py`: constantes (`ASIGNATURAS`, `DIAS`, `HORAS`, `COLORES`, `DURACION_POR_METODO`, `DESCANSO_MIN`) y `generar_horario_v2()`.
-- `scheduler.py`: utilidades de tiempo (`a_min`, `a_horas`, `repartir_huecos`, `huecos_libres`). `logica.py` las usa para generar el horario y `app.py` usa `a_min` para calcular los totales.
+- `scheduler.py`: utilidades de tiempo (`a_min`, `a_horas`, `repartir_huecos`, `huecos_libres`, `repartir_asignaturas`). `logica.py` las usa para generar el horario y `app.py` usa `a_min` para calcular los totales.
 - `tests/`: tests con pytest (`pytest` desde la raíz).
 - `templates/`: 4 plantillas HTML con CSS dentro de cada una (estilo provisional).
 
@@ -32,7 +32,9 @@ Si falta algo en el paso 1, `/paso2` vuelve a mostrar `paso1.html` con el error.
 - `huecos_libres()` calcula los intervalos libres de cada día a partir de las celdas bloqueadas (cada celda es de una hora)
   y `repartir_huecos()` coloca las sesiones, con su descanso, dentro de cada hueco.
 - Si `momento == "tarde"`, se recorren los huecos del día al revés. Solo cambia algo si el día tiene más de un hueco.
-- Las asignaturas se reparten por turnos (round-robin).
+- Las asignaturas se reparten por peso (`PESO_POR_NIVEL`: normal = 1, prioritaria = 2) con `repartir_asignaturas()`:
+  método del mayor resto y orden sin repetir la anterior cuando se puede. Cada asignatura tiene siempre el mismo color.
+- En el paso 1, el botón ★ marca una asignatura elegida como prioritaria (`prioritarias`); `/paso2` la arrastra a `/resultado`.
 - Devuelve `semana`: `{dia: [{inicio, fin, asig, color}, ...]}`, siempre con los 7 días y cada día ordenado por `inicio`.
   Un día sin huecos queda con la lista vacía.
 - `app.py` suma `fin − inicio` de cada sesión para el total de horas del resultado.

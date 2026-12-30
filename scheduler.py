@@ -1,8 +1,3 @@
-from fractions import Fraction
-
-
-import math
-
 def a_min(hora:str): #debe de devolver un int (2,4,5, 1232213423 lo que sea)
     """ convierte formato HH:MM a minutos para facilitar el cálculo y la creación de horarios personalizacos"""
     h, m = hora.split(":")  #ahora se eliminan los dos puntos devuelve una lista
@@ -47,11 +42,20 @@ def huecos_libres(dia, bloqueados, desde, hasta: str = "21:00"):
 
     return libres
 
-# Pega estas funciones en scheduler.py (y añade `import math` arriba si no está).
-# Las escribes tú. Cada una tiene su paso a paso y su "hecho cuando".
-#
-# Idea general:  pesos {"Mates": 2, "Inglés": 1}  --contar_sesiones-->  {"Mates": 5, "Inglés": 3}
-#                --intercalar-->  ["Mates", "Inglés", "Mates", ...]   (lista de n elementos)
+
+# ── Reparto de asignaturas ──────────────────────────────────────────────────
+# pesos {"Mates": 2, "Inglés": 1} --contar_sesiones--> {"Mates": 5, "Inglés": 3}
+#                                 --intercalar-->      ["Mates", "Inglés", "Mates", ...]
+
+def _validar_reparto(pesos, n):
+    """Comprueba la entrada de contar_sesiones y repartir_asignaturas (ValueError si no vale)."""
+    if n < 0:
+        raise ValueError("n no puede ser negativo")
+    for asignatura, peso in pesos.items():
+        if peso <= 0:
+            raise ValueError(f"el peso de {asignatura!r} debe ser mayor que 0")
+    if n > 0 and not pesos:
+        raise ValueError("no hay asignaturas que repartir")
 
 
 def contar_sesiones(pesos, n):
@@ -70,10 +74,9 @@ def contar_sesiones(pesos, n):
          si alguna se quedó en 0, quítale una a la que más tiene y dásela.
     Cuidado: compara decimales con round(x, 9), los float engañan (0.1 + 0.2 != 0.3).
     """
+    _validar_reparto(pesos, n)          # ValueError si n < 0, peso <= 0 o n > 0 sin asignaturas
     if not pesos:
         return {}
-    if n < 0 or any(p <= 0 for p in pesos.values()):
-        raise ValueError("n no puede ser negativo y todos los pesos deben ser > 0")
 
     nombres = list(pesos)
     valores = [pesos[a] for a in nombres]
@@ -102,84 +105,6 @@ def contar_sesiones(pesos, n):
                 sesiones[i] += 1
 
     return dict(zip(nombres, sesiones))
-
-
-def intercalar(plazas, sesiones=None):
-    """Ordena las sesiones para que no salgan dos iguales seguidas y se repartan parejo.
-
-    cupos: dict {asignatura: sesiones}.
-    Devuelve: lista de longitud sum(cupos.values()), con cada asignatura tantas veces como diga cupos.
-
-    Pistas (no te doy el algoritmo, piénsalo tú):
-      - en cada hueco, ¿qué asignatura conviene colocar? ¿la que tiene más sesiones por colocar?
-      - ¿qué pasa si esa es justo la que acabas de poner?
-      - ¿y si es la única que queda? (a veces es inevitable repetir)
-      - hazlo determinista: ante un empate, el orden del dict decide.
-    """
-
-    restantes = {asig: n for asig, n in plazas.items() if n > 0}
-    total = sum(restantes.values())
-
-
-
-def repartir_asignaturas(pesos, n):
-    """Une las dos anteriores y valida la entrada.
-
-    Errores (ValueError): n < 0, algún peso <= 0, n > 0 y pesos vacío.
-    n == 0 devuelve [].
-    """
-
-
-
-# ── Reparto de asignaturas ──────────────────────────────────────────────────
-# pesos {"Mates": 2, "Inglés": 1} --contar_sesiones--> {"Mates": 5, "Inglés": 3}
-#                                 --intercalar-->      ["Mates", "Inglés", "Mates", ...]
-
-def _validar_reparto(pesos, n):
-    """Comprueba la entrada de contar_sesiones y repartir_asignaturas (ValueError si no vale)."""
-    if n < 0:
-        raise ValueError("n no puede ser negativo")
-    for asignatura, peso in pesos.items():
-        if peso <= 0:
-            raise ValueError(f"el peso de {asignatura!r} debe ser mayor que 0")
-    if n > 0 and not pesos:
-        raise ValueError("no hay asignaturas que repartir")
-
-
-def contar_sesiones(pesos, n):
-
-    _validar_reparto(pesos, n)
-    nombres = list(pesos)
-    if not nombres:
-        return {}
-
-    # Fraction hace las cuentas exactas: con float, 3 * 0.1 / (0.1 + 0.2) no da 1.
-    # str(peso) evita arrastrar el error binario de 0.1 (Fraction(0.1) != 1/10).
-    p = {a: Fraction(str(pesos[a])) for a in nombres}
-    suma = sum(p.values())
-    cuota = {a: n * p[a] / suma for a in nombres}          # con decimales
-    cupos = {a: int(cuota[a]) for a in nombres}            # parte entera
-
-    # Las que faltan por repartir van, de una en una, a quien tenga mayor decimal.
-    # Siempre faltan menos que asignaturas, así que basta una pasada.
-    faltan = n - sum(cupos.values())
-    orden = sorted(
-        range(len(nombres)),
-        key=lambda i: (-(cuota[nombres[i]] - cupos[nombres[i]]), -p[nombres[i]], i),
-    )
-    for i in orden[:faltan]:
-        cupos[nombres[i]] += 1
-
-    # Mínimo 1 sesión por asignatura si hay sesiones de sobra para todas.
-    if n >= len(nombres):
-        posicion = {a: i for i, a in enumerate(nombres)}
-        for a in nombres:
-            if cupos[a] == 0:
-                # Se la quita a la que más tiene; si empatan, a la de menor peso, y luego a la última.
-                donante = max(nombres, key=lambda x: (cupos[x], -p[x], posicion[x]))
-                cupos[donante] -= 1
-                cupos[a] += 1
-    return cupos
 
 
 def _se_puede_seguir(restantes, elegida):

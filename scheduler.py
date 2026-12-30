@@ -1,6 +1,3 @@
-from fractions import Fraction
-
-
 def a_min(hora:str): #debe de devolver un int (2,4,5, 1232213423 lo que sea)
     """ convierte formato HH:MM a minutos para facilitar el cálculo y la creación de horarios personalizacos"""
     h, m = hora.split(":")  #ahora se eliminan los dos puntos devuelve una lista
@@ -62,47 +59,52 @@ def _validar_reparto(pesos, n):
 
 
 def contar_sesiones(pesos, n):
-    """Cuántas sesiones le toca a cada asignatura (método del mayor resto).
+    """Cuántas sesiones le toca a cada asignatura.
 
-    pesos: dict {asignatura: peso}, pesos > 0; el orden del dict es el del formulario.
+    pesos: dict {asignatura: peso}, pesos > 0, el orden del dict es el del formulario.
     n: total de sesiones de la semana.
-    Devuelve: dict {asignatura: sesiones} con las mismas claves y suma == n.
+    Devuelve: dict {asignatura: sesiones} con la misma clave y suma == n.
 
-    Desempates: mayor decimal, luego mayor peso, luego la primera del formulario.
-    Si n >= nº de asignaturas, todas tienen al menos 1 sesión.
+    Pasos (método del mayor resto):
+      1. cuota de cada asignatura = n * su peso / suma de pesos  (con decimales)
+      2. cada una recibe int(cuota) sesiones (la parte entera)
+      3. quedan n - (suma de enteros) sesiones: dáselas de una en una a quien tenga
+         el mayor decimal. Empate de decimales -> mayor peso; si sigue el empate -> primero del formulario.
+      4. mínimo 1 sesión por asignatura SI n >= nº de asignaturas:
+         si alguna se quedó en 0, quítale una a la que más tiene y dásela.
+    Cuidado: compara decimales con round(x, 9), los float engañan (0.1 + 0.2 != 0.3).
     """
-    _validar_reparto(pesos, n)
-    nombres = list(pesos)
-    if not nombres:
+    _validar_reparto(pesos, n)          # ValueError si n < 0, peso <= 0 o n > 0 sin asignaturas
+    if not pesos:
         return {}
 
-    # Fraction hace las cuentas exactas: con float, 3 * 0.1 / (0.1 + 0.2) no da 1.
-    # str(peso) evita arrastrar el error binario de 0.1 (Fraction(0.1) != 1/10).
-    p = {a: Fraction(str(pesos[a])) for a in nombres}
-    suma = sum(p.values())
-    cuota = {a: n * p[a] / suma for a in nombres}          # con decimales
-    cupos = {a: int(cuota[a]) for a in nombres}            # parte entera
+    nombres = list(pesos)
+    valores = [pesos[a] for a in nombres]
+    total_pesos = sum(valores)
 
-    # Las que faltan por repartir van, de una en una, a quien tenga mayor decimal.
-    # Siempre faltan menos que asignaturas, así que basta una pasada.
-    faltan = n - sum(cupos.values())
+
+    cuotas = [round(n * p / total_pesos, 9) for p in valores]
+    sesiones = [int(c) for c in cuotas]
+    decimales = [round(c - int(c), 9) for c in cuotas]
+
+
+    restantes = n - sum(sesiones)
     orden = sorted(
         range(len(nombres)),
-        key=lambda i: (-(cuota[nombres[i]] - cupos[nombres[i]]), -p[nombres[i]], i),
+        key=lambda i: (-decimales[i], -round(valores[i], 9), i),
     )
-    for i in orden[:faltan]:
-        cupos[nombres[i]] += 1
+    for i in orden[:restantes]:
+        sesiones[i] += 1
 
-    # Mínimo 1 sesión por asignatura si hay sesiones de sobra para todas.
+
     if n >= len(nombres):
-        posicion = {a: i for i, a in enumerate(nombres)}
-        for a in nombres:
-            if cupos[a] == 0:
-                # Se la quita a la que más tiene; si empatan, a la de menor peso, y luego a la última.
-                donante = max(nombres, key=lambda x: (cupos[x], -p[x], posicion[x]))
-                cupos[donante] -= 1
-                cupos[a] += 1
-    return cupos
+        for i in range(len(nombres)):
+            if sesiones[i] == 0:
+                donante = max(range(len(nombres)), key=lambda j: sesiones[j])
+                sesiones[donante] -= 1
+                sesiones[i] += 1
+
+    return dict(zip(nombres, sesiones))
 
 
 def _se_puede_seguir(restantes, elegida):

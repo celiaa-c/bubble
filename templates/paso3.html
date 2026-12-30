@@ -274,6 +274,8 @@
     <div class="resumen">
       <p>
         <strong>Asignaturas:</strong> {{ asignaturas_str }}<br>
+        {% if prioritarias %}<strong>Prioritarias:</strong> ★ {{ prioritarias | join(", ") }}<br>{% endif %}
+        {% if sin_sesion %}<strong>Sin hueco esta semana:</strong> {{ sin_sesion | join(", ") }}<br>{% endif %}
         <strong>Duración de cada sesión:</strong> {{ duracion }} minutos<br>
         <strong>Sesiones planificadas esta semana:</strong> {{ total_sesiones }}
         (aprox. {{ total_horas }} h en total)
@@ -288,7 +290,7 @@
           {% for s in semana[dia] %}
           <div class="sesion" style="background: {{ s.color }};">
             <span class="horas">{{ s.inicio }}–{{ s.fin }}</span>
-            <span class="asig">{{ s.asig }}</span>
+            <span class="asig">{% if s.asig in prioritarias %}★ {% endif %}{{ s.asig }}</span>
           </div>
           {% else %}
           <div class="libre">—</div>

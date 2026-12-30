@@ -140,6 +140,22 @@
         outline: 2px solid var(--coral);
         outline-offset: 2px;
     }
+    .ayuda {
+        font-size: 0.85rem;
+        margin: 0 0 10px;
+    }
+    .asig-item {
+        display: inline-flex;
+        gap: 4px;
+    }
+    .grupo label.estrella {
+        padding: 8px 12px;
+    }
+    /* La estrella solo aparece si la asignatura está elegida */
+    .asig-item input[name="asignaturas"]:not(:checked) ~ input[name="prioritarias"],
+    .asig-item input[name="asignaturas"]:not(:checked) ~ .estrella {
+        display: none;
+    }
     .error {
         background: rgba(242, 87, 87, 0.15);
         border: 1px solid var(--coral);
@@ -229,11 +245,18 @@
     <section>
         <h2>Asignaturas</h2>
         <label>¿Qué quieres estudiar? <small style="font-weight:400;">(selecciona al menos una)</small></label>
+        <p class="ayuda">Pulsa ★ en una asignatura elegida para darle prioridad (examen cerca, se te da peor...): tendrá más sesiones.</p>
         <div class="grupo">
             {% for a in asignaturas %}
-            <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}"
-                   {% if asignaturas_sel and a in asignaturas_sel %}checked{% endif %}>
-            <label for="a{{ loop.index }}">{{ a }}</label>
+            <span class="asig-item">
+                <input type="checkbox" name="asignaturas" id="a{{ loop.index }}" value="{{ a }}"
+                       {% if asignaturas_sel and a in asignaturas_sel %}checked{% endif %}>
+                <label for="a{{ loop.index }}">{{ a }}</label>
+                <input type="checkbox" name="prioritarias" id="p{{ loop.index }}" value="{{ a }}"
+                       aria-label="{{ a }} es prioritaria"
+                       {% if prioritarias_sel and a in prioritarias_sel %}checked{% endif %}>
+                <label for="p{{ loop.index }}" class="estrella" title="Prioritaria">★</label>
+            </span>
             {% endfor %}
         </div>
     </section>

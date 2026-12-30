@@ -58,3 +58,39 @@ def test_formulario_ofrece_las_duraciones_reales(client):
     html = client.get("/cuestionario").get_data(as_text=True)
     for etiqueta in ("cortas (25 min)", "normales (50 min)", "largas (75 min)"):
         assert etiqueta in html
+
+
+# ── Asignaturas prioritarias ───────────────────────────────────────────────
+
+def test_formulario_tiene_un_boton_de_prioridad_por_asignatura(client):
+    html = client.get("/cuestionario").get_data(as_text=True)
+    assert html.count('name="prioritarias" id=') == html.count('name="asignaturas" id=') == 12
+
+
+def test_paso2_arrastra_las_prioritarias_elegidas(client):
+    r = client.post("/paso2", data={**DATOS, "prioritarias": ["FyQ", "Economía"]})
+    html = r.get_data(as_text=True)
+    assert 'name="prioritarias" value="FyQ"' in html
+    assert 'name="prioritarias" value="Economía"' not in html      # no estaba elegida
+
+
+def test_paso2_con_error_conserva_las_prioritarias(client):
+    datos = {**DATOS, "prioritarias": ["FyQ"], "metodo": ""}
+    html = client.post("/paso2", data=datos).get_data(as_text=True)
+    estrella = re.search(r'<input[^>]*name="prioritarias"[^>]*value="FyQ"[^>]*>', html).group(0)
+    assert "checked" in estrella
+
+
+def test_resultado_da_mas_sesiones_a_la_prioritaria(client):
+    html = html_resultado(client, prioritarias=["FyQ"])
+    asigs = re.findall(r'<span class="asig">(.*?)</span>', html)
+    assert asigs.count("★ FyQ") > asigs.count("Inglés")
+    assert "Prioritarias:</strong> ★ FyQ" in html
+
+
+def test_resultado_avisa_de_las_asignaturas_sin_hueco(client):
+    horas = [f"{h:02d}:00" for h in range(7, 23)]
+    # Todo ocupado salvo una hora el lunes: solo cabe una sesión
+    ocupado = [f"{d}|{h}" for d in DIAS for h in horas if (d, h) != ("Lunes", "15:00")]
+    html = html_resultado(client, bloqueado=ocupado)
+    assert "Sin hueco esta semana:</strong> Biología, FyQ" in html

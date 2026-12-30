@@ -1,4 +1,4 @@
-from scheduler import huecos_libres, repartir_huecos
+from scheduler import huecos_libres, repartir_huecos, repartir_asignaturas
 
 ASIGNATURAS = [
     "Matemáticas", "Lengua Castellana", "Inglés",
@@ -24,12 +24,15 @@ COLORES = [
 
 DESCANSO_MIN = {"cortas": 5, "normal": 10, "largas": 15}
 DURACION_POR_METODO = {"cortas": 25, "normal": 50, "largas": 75}
-def generar_horario_v2(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida="15:00"):
+PESO_POR_NIVEL = {"normal": 1, "prioritaria": 2}
+
+def generar_horario_v2(asignaturas, horas_max, metodo, momento, bloqueados, cole_salida="15:00", prioritarias=()):
     duracion = DURACION_POR_METODO.get(metodo, 50)
     descanso = DESCANSO_MIN.get(metodo, 10)
     sesiones_por_dia = max(1, int(horas_max * 60 / duracion))
     semana = {}
-    indice_asig = 0
+
+
 
     for dia in DIAS:
         if dia in DIAS_COLE:
@@ -48,15 +51,21 @@ def generar_horario_v2(asignaturas, horas_max, metodo, momento, bloqueados, cole
             if restantes <= 0:
                 break
             sesiones = repartir_huecos(inicio_hueco, fin_hueco, duracion, descanso, restantes)
-            for s in sesiones:
-                s["asig"] = asignaturas[indice_asig % len(asignaturas)]
-                s["color"] = COLORES[indice_asig % len(COLORES)]
-                indice_asig += 1
+
             sesiones_dia.extend(sesiones)
             restantes -= len(sesiones)
 
         semana[dia] = sorted(sesiones_dia, key=lambda s: s["inicio"])
 
+    pesos = {a: PESO_POR_NIVEL["prioritaria" if a in prioritarias else "normal"] for a in asignaturas}
+    total = sum(len(semana[dia]) for dia in DIAS)
+    orden = iter(repartir_asignaturas(pesos, total))
+    color_de = {a: COLORES[i % len(COLORES)] for i, a in enumerate(pesos)}
+
+    for dia in DIAS:
+        for sesion in semana[dia]:
+            asig = next(orden)
+            sesion["asig"] = asig
+            sesion["color"] = color_de[asig]
+
     return semana
-
-

@@ -234,7 +234,9 @@
     {% for a in asignaturas %}
     <input type="hidden" name="asignaturas" value="{{ a }}">
     {% endfor %}
-
+    {% for a in prioritarias %}
+    <input type="hidden" name="prioritarias" value="{{ a }}">
+    {% endfor %}
     <section>
       <h2>Marca las horas ocupadas</h2>
       <p class="instruccion">

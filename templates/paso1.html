@@ -236,6 +236,15 @@
             <label for="a{{ loop.index }}">{{ a }}</label>
             {% endfor %}
         </div>
+
+        <label>¿Alguna es prioritaria? <small style="font-weight:400;">(opcional: examen cerca, se te da peor...)</small></label>
+        <div class="grupo">
+            {% for a in asignaturas %}
+            <input type="checkbox" name="prioritarias" id="p{{ loop.index }}" value="{{ a }}"
+                   {% if prioritarias_sel and a in prioritarias_sel %}checked{% endif %}>
+            <label for="p{{ loop.index }}">{{ a }}</label>
+            {% endfor %}
+        </div>
     </section>
     <section>
         <h2>Preferencias de estudio</h2>

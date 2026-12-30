@@ -1,6 +1,8 @@
 from fractions import Fraction
 
 
+import math
+
 def a_min(hora:str): #debe de devolver un int (2,4,5, 1232213423 lo que sea)
     """ convierte formato HH:MM a minutos para facilitar el cálculo y la creación de horarios personalizacos"""
     h, m = hora.split(":")  #ahora se eliminan los dos puntos devuelve una lista
@@ -44,6 +46,89 @@ def huecos_libres(dia, bloqueados, desde, hasta: str = "21:00"):
         libres.append((a_horas(hueco_inicio), hasta))
 
     return libres
+
+# Pega estas funciones en scheduler.py (y añade `import math` arriba si no está).
+# Las escribes tú. Cada una tiene su paso a paso y su "hecho cuando".
+#
+# Idea general:  pesos {"Mates": 2, "Inglés": 1}  --contar_sesiones-->  {"Mates": 5, "Inglés": 3}
+#                --intercalar-->  ["Mates", "Inglés", "Mates", ...]   (lista de n elementos)
+
+
+def contar_sesiones(pesos, n):
+    """Cuántas sesiones le toca a cada asignatura.
+
+    pesos: dict {asignatura: peso}, pesos > 0, el orden del dict es el del formulario.
+    n: total de sesiones de la semana.
+    Devuelve: dict {asignatura: sesiones} con la misma clave y suma == n.
+
+    Pasos (método del mayor resto):
+      1. cuota de cada asignatura = n * su peso / suma de pesos  (con decimales)
+      2. cada una recibe int(cuota) sesiones (la parte entera)
+      3. quedan n - (suma de enteros) sesiones: dáselas de una en una a quien tenga
+         el mayor decimal. Empate de decimales -> mayor peso; si sigue el empate -> primero del formulario.
+      4. mínimo 1 sesión por asignatura SI n >= nº de asignaturas:
+         si alguna se quedó en 0, quítale una a la que más tiene y dásela.
+    Cuidado: compara decimales con round(x, 9), los float engañan (0.1 + 0.2 != 0.3).
+    """
+    if not pesos:
+        return {}
+    if n < 0 or any(p <= 0 for p in pesos.values()):
+        raise ValueError("n no puede ser negativo y todos los pesos deben ser > 0")
+
+    nombres = list(pesos)
+    valores = [pesos[a] for a in nombres]
+    total_pesos = sum(valores)
+
+
+    cuotas = [round(n * p / total_pesos, 9) for p in valores]
+    sesiones = [int(c) for c in cuotas]
+    decimales = [round(c - int(c), 9) for c in cuotas]
+
+
+    restantes = n - sum(sesiones)
+    orden = sorted(
+        range(len(nombres)),
+        key=lambda i: (-decimales[i], -round(valores[i], 9), i),
+    )
+    for i in orden[:restantes]:
+        sesiones[i] += 1
+
+
+    if n >= len(nombres):
+        for i in range(len(nombres)):
+            if sesiones[i] == 0:
+                donante = max(range(len(nombres)), key=lambda j: sesiones[j])
+                sesiones[donante] -= 1
+                sesiones[i] += 1
+
+    return dict(zip(nombres, sesiones))
+
+
+def intercalar(plazas, sesiones=None):
+    """Ordena las sesiones para que no salgan dos iguales seguidas y se repartan parejo.
+
+    cupos: dict {asignatura: sesiones}.
+    Devuelve: lista de longitud sum(cupos.values()), con cada asignatura tantas veces como diga cupos.
+
+    Pistas (no te doy el algoritmo, piénsalo tú):
+      - en cada hueco, ¿qué asignatura conviene colocar? ¿la que tiene más sesiones por colocar?
+      - ¿qué pasa si esa es justo la que acabas de poner?
+      - ¿y si es la única que queda? (a veces es inevitable repetir)
+      - hazlo determinista: ante un empate, el orden del dict decide.
+    """
+
+    restantes = {sesiones in plazas.items() if sesiones > 0}
+    total = sum(restantes.values())
+    raise NotImplementedError
+
+
+def repartir_asignaturas(pesos, n):
+    """Une las dos anteriores y valida la entrada.
+
+    Errores (ValueError): n < 0, algún peso <= 0, n > 0 y pesos vacío.
+    n == 0 devuelve [].
+    """
+    raise NotImplementedError
 
 
 # ── Reparto de asignaturas ──────────────────────────────────────────────────
